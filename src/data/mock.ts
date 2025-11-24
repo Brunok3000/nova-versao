@@ -26,7 +26,15 @@ export const PARTNER_USER: User = {
   bio: 'A melhor pizza artesanal da cidade. Ingredientes frescos e massa de fermentação natural. 🍕',
   location: 'Rua Augusta, 1500',
   website: 'pizza.dualite.dev',
-  accountType: 'partner'
+  accountType: 'partner',
+  businessInfo: { // Adicionando informações de negócio
+    businessName: 'Dualite Pizza & Cia.',
+    businessCategory: 'Restaurante',
+    servicesOffered: ['Delivery', 'Retirada no Local', 'Eventos Corporativos'],
+    productsOffered: ['Pizzas', 'Esfihas', 'Bebidas'],
+    contactEmail: 'contato@dualitepizza.dev',
+    contactPhone: '(11) 98765-4321'
+  }
 };
 
 // Outros usuários para simulação
