@@ -38,7 +38,6 @@ import PartnerReports from './pages/partner/PartnerReports';
 import SmartPricing from './pages/partner/SmartPricing';
 import PartnerProfile from './pages/partner/PartnerProfile';
 import PartnerChat from './pages/partner/PartnerChat';
-import PartnerSocialFeed from './pages/partner/PartnerSocialFeed'; 
 import HomeRedirector from './pages/HomeRedirector';
 import Search from './pages/Search'; // Importar Search
 
@@ -93,7 +92,7 @@ function App() {
           <Route path="pricing" element={<SmartPricing />} />
           <Route path="profile" element={<PartnerProfile />} />
           <Route path="chat" element={<PartnerChat />} />
-          <Route path="social-feed" element={<PartnerSocialFeed />} />
+          <Route path="social-feed" element={<SocialFeed />} /> {/* Usando SocialFeed para parceiros */}
           <Route path="settings" element={<Settings />} /> {/* Configurações do parceiro (pode ser um componente diferente no futuro) */}
           <Route path="search" element={<Search />} /> {/* Rota de busca universal para parceiros */}
         </Route>
