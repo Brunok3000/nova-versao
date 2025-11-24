@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { UserPlus, UserCheck, Heart, MessageSquare, ArrowLeft, Users, Check, X, Grid, Lock } from 'lucide-react';
+import { UserPlus, UserCheck, Heart, MessageSquare, ArrowLeft, Users, Check, X, Grid, Lock, Briefcase, Mail, Phone, Tag, Package } from 'lucide-react';
 import { useSocial } from '../../context/SocialContext';
 import { cn } from '../../lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -17,6 +17,7 @@ export default function PublicProfile() {
 
   const user = getUser(id || '');
   const isOwnProfile = user?.id === CURRENT_USER.id;
+  const isPartnerProfile = user?.accountType === 'partner';
 
   if (!user) {
     return (
@@ -58,6 +59,7 @@ export default function PublicProfile() {
               <h1 className="text-3xl font-bold flex items-center gap-2 text-white">
                 {user.name}
                 {user.isVerified && <span className="text-blue-400 text-lg">✓</span>}
+                {isPartnerProfile && <span className="text-xs text-zinc-500 ml-2 bg-zinc-800 px-2 py-1 rounded-full">Parceiro</span>}
               </h1>
               <p className="text-zinc-400">{user.handle}</p>
             </div>
@@ -111,119 +113,168 @@ export default function PublicProfile() {
               <span className="text-zinc-500">publicações</span>
             </div>
           </div>
-        </div>
-      </div>
 
-      {/* Navegação por Abas */}
-      <div className="border-t border-zinc-800">
-        <div className="flex gap-8">
-            {['Posts', 'Depoimentos'].map((tab) => (
-                <button 
-                    key={tab}
-                    onClick={() => setActiveTab(tab)}
-                    className={cn(
-                        "py-4 text-sm font-medium border-t-2 transition-colors px-2",
-                        activeTab === tab 
-                            ? "border-primary text-white" 
-                            : "border-transparent text-zinc-500 hover:text-zinc-300"
+          <p className="text-zinc-300 max-w-lg">
+            {user.bio || 'Sem biografia.'}
+          </p>
+
+          {/* Informações de Negócio (APENAS PARA PARCEIROS) */}
+          {isPartnerProfile && user.businessInfo && (
+            <div className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-4 space-y-3 mt-6">
+                <h3 className="text-sm font-bold text-primary uppercase tracking-wider flex items-center gap-2">
+                    <Briefcase size={16} /> Informações do Negócio
+                </h3>
+                <div className="space-y-2 text-sm text-zinc-400">
+                    {user.businessInfo.businessName && (
+                        <p><strong className="text-white">Nome:</strong> {user.businessInfo.businessName}</p>
                     )}
-                >
-                    {tab}
-                </button>
-            ))}
+                    {user.businessInfo.businessCategory && (
+                        <p><strong className="text-white">Categoria:</strong> {user.businessInfo.businessCategory}</p>
+                    )}
+                    {user.businessInfo.servicesOffered && user.businessInfo.servicesOffered.length > 0 && (
+                        <p className="flex items-center gap-2"><strong className="text-white flex-shrink-0">Serviços:</strong> 
+                            <span className="flex flex-wrap gap-1">
+                                {user.businessInfo.servicesOffered.map((service, idx) => (
+                                    <span key={idx} className="bg-zinc-800 px-2 py-0.5 rounded-full text-xs flex items-center gap-1">
+                                        <Tag size={10} /> {service}
+                                    </span>
+                                ))}
+                            </span>
+                        </p>
+                    )}
+                    {user.businessInfo.productsOffered && user.businessInfo.productsOffered.length > 0 && (
+                        <p className="flex items-center gap-2"><strong className="text-white flex-shrink-0">Produtos:</strong> 
+                            <span className="flex flex-wrap gap-1">
+                                {user.businessInfo.productsOffered.map((product, idx) => (
+                                    <span key={idx} className="bg-zinc-800 px-2 py-0.5 rounded-full text-xs flex items-center gap-1">
+                                        <Package size={10} /> {product}
+                                    </span>
+                                ))}
+                            </span>
+                        </p>
+                    )}
+                    {user.businessInfo.contactEmail && (
+                        <p className="flex items-center gap-2"><Mail size={16} className="text-zinc-500" /> <strong className="text-white">Email:</strong> {user.businessInfo.contactEmail}</p>
+                    )}
+                    {user.businessInfo.contactPhone && (
+                        <p className="flex items-center gap-2"><Phone size={16} className="text-zinc-500" /> <strong className="text-white">Telefone:</strong> {user.businessInfo.contactPhone}</p>
+                    )}
+                </div>
+            </div>
+          )}
+
+          <div className="flex gap-4 text-sm text-zinc-500">
+            {user.location && (
+                <span className="flex items-center gap-1"><MapPin size={14} /> {user.location}</span>
+            )}
+            {user.website && (
+                <span className="flex items-center gap-1"><LinkIcon size={14} /> {user.website}</span>
+            )}
+          </div>
         </div>
       </div>
 
-      <div className="py-6">
-        {/* Aba de Posts */}
-        {activeTab === 'Posts' && (
-            <div className="space-y-6">
+      <div className="mt-12 border-t border-border">
+        <div className="flex gap-8 mt-[-1px] overflow-x-auto hide-scrollbar">
+          {['Posts', 'Depoimentos'].map((tab, i) => (
+            <button 
+              key={tab}
+              onClick={() => setActiveTab(tab)}
+              className={`py-4 text-sm font-medium border-t-2 transition-colors whitespace-nowrap ${activeTab === tab ? 'border-primary text-white' : 'border-transparent text-zinc-500 hover:text-zinc-300'}`}
+            >
+              {tab}
+              {tab === 'Aprovações' && !isOwnProfile && (
+                <span className="ml-2 bg-red-500 text-white text-[10px] px-1.5 py-0.5 rounded-full">
+                    {/* Mock count for pending testimonials */}
+                    {user.id === CURRENT_USER.id ? testimonials.filter(t => t.status === 'pending').length : 0}
+                </span>
+              )}
+            </button>
+          ))}
+        </div>
+        
+        <div className="py-8">
+          {activeTab === 'Posts' && (
+             <div className="space-y-6">
                 {userPosts.length > 0 ? (
                     userPosts.map(post => (
                         <PostCard key={post.id} post={post} />
                     ))
                 ) : (
-                    <div className="text-center py-12 bg-zinc-900/30 rounded-2xl border border-zinc-800/50">
-                        <Grid className="mx-auto mb-3 text-zinc-600" size={32} />
-                        <p className="text-zinc-400 font-medium">Nenhuma publicação ainda</p>
-                        <p className="text-zinc-500 text-sm mt-1">As publicações de {user.name} aparecerão aqui.</p>
-                    </div>
+                    <div className="text-center text-zinc-500 py-10">Você ainda não publicou nada.</div>
                 )}
-            </div>
-        )}
+             </div>
+          )}
 
-        {/* Aba de Depoimentos */}
-        {activeTab === 'Depoimentos' && (
-            <div className="space-y-6">
-                <div className="flex justify-between items-center">
-                    <h2 className="text-lg font-bold flex items-center gap-2 text-white">
-                        <MessageSquare className="text-primary" size={20} /> 
-                        O que dizem sobre {user.name.split(' ')[0]}
-                    </h2>
-                    
-                    {/* Condicional: Só mostra botão se forem amigos e não for o próprio perfil */}
-                    {!isOwnProfile && (
-                        user.friendshipStatus === 'friends' ? (
-                            <button 
-                                onClick={() => setIsWritingTestimonial(!isWritingTestimonial)}
-                                className="text-sm font-bold text-primary hover:underline"
-                            >
-                                {isWritingTestimonial ? 'Cancelar' : 'Escrever'}
-                            </button>
-                        ) : (
-                            <div className="flex items-center gap-1.5 text-xs text-zinc-500 bg-zinc-900/50 px-2 py-1 rounded-lg border border-zinc-800">
-                                <Lock size={12} />
-                                <span>Adicione como amigo para escrever</span>
+          {activeTab === 'Depoimentos' && (
+             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {/* Mock approved testimonials for this user */}
+                {user.id === CURRENT_USER.id ? (
+                    testimonials.filter(t => t.status === 'approved').length > 0 ? (
+                        testimonials.filter(t => t.status === 'approved').map(t => (
+                            <div key={t.id} className="bg-zinc-900/30 border border-zinc-800 p-5 rounded-xl">
+                                <p className="text-zinc-200 italic mb-4">"{t.content}"</p>
+                                <div className="flex items-center gap-3">
+                                    <img src={t.author.avatar} className="w-8 h-8 rounded-full object-cover" />
+                                    <div>
+                                        <p className="text-sm font-bold">{t.author.name}</p>
+                                        <p className="text-xs text-zinc-500">{t.timestamp}</p>
+                                    </div>
+                                </div>
                             </div>
-                        )
-                    )}
-                </div>
+                        ))
+                    ) : (
+                        <div className="col-span-2 text-center text-zinc-500">Nenhum depoimento aprovado ainda.</div>
+                    )
+                ) : (
+                    <div className="col-span-2 text-center text-zinc-500">Nenhum depoimento disponível para este usuário.</div>
+                )}
+             </div>
+          )}
 
-                <AnimatePresence>
-                    {isWritingTestimonial && user.friendshipStatus === 'friends' && (
+          {/* Aba de Aprovações (APENAS PARA O PRÓPRIO PERFIL) */}
+          {isOwnProfile && activeTab === 'Aprovações' && (
+             <div className="space-y-4">
+                <h3 className="font-bold text-lg flex items-center gap-2">
+                    <MessageSquare className="text-primary" size={20} /> Pendentes de Aprovação
+                </h3>
+                {testimonials.filter(t => t.status === 'pending').length > 0 ? (
+                    testimonials.filter(t => t.status === 'pending').map(t => (
                         <motion.div 
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: 'auto', opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-4 overflow-hidden"
+                            key={t.id}
+                            layout
+                            initial={{ opacity: 0 }} animate={{ opacity: 1 }}
+                            className="bg-zinc-900 border border-zinc-800 p-5 rounded-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4"
                         >
-                            <p className="text-xs text-zinc-400 mb-2">
-                                Este depoimento será enviado para {user.name} e só aparecerá aqui após aprovação.
-                            </p>
-                            <textarea 
-                                value={testimonialText}
-                                onChange={(e) => setTestimonialText(e.target.value)}
-                                placeholder={`O que você admira em ${user.name}?`}
-                                className="w-full bg-zinc-950 border border-zinc-700 rounded-lg p-3 text-sm focus:border-primary outline-none resize-none h-24 mb-3 text-white"
-                            />
-                            <div className="flex justify-end">
+                            <div className="flex gap-4">
+                                <img src={t.author.avatar} className="w-10 h-10 rounded-full object-cover" />
+                                <div>
+                                    <p className="text-sm text-zinc-400 mb-1">De <strong className="text-white">{t.author.name}</strong>:</p>
+                                    <p className="text-zinc-200 italic">"{t.content}"</p>
+                                </div>
+                            </div>
+                            <div className="flex gap-2 w-full md:w-auto">
                                 <button 
-                                    onClick={handleSendTestimonial}
-                                    disabled={!testimonialText.trim()}
-                                    className="bg-primary text-white px-4 py-2 rounded-lg text-sm font-bold hover:bg-primary/90 disabled:opacity-50 transition-colors"
+                                    onClick={() => rejectTestimonial(t.id)}
+                                    className="flex-1 md:flex-none px-4 py-2 rounded-lg border border-zinc-700 text-zinc-400 hover:bg-zinc-800 hover:text-red-400 transition-colors flex items-center justify-center gap-2"
                                 >
-                                    Enviar
+                                    <X size={16} /> Recusar
+                                </button>
+                                <button 
+                                    onClick={() => approveTestimonial(t.id)}
+                                    className="flex-1 md:flex-none px-4 py-2 rounded-lg bg-primary text-white hover:bg-primary/90 transition-colors flex items-center justify-center gap-2"
+                                >
+                                    <Check size={16} /> Aprovar
                                 </button>
                             </div>
                         </motion.div>
-                    )}
-                </AnimatePresence>
-
-                {/* Lista de Depoimentos (Simulação) */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="bg-zinc-900/30 border border-zinc-800 p-4 rounded-xl">
-                        <p className="text-zinc-300 italic text-sm mb-3">"Uma pessoa incrível, super dedicada e parceira!"</p>
-                        <div className="flex items-center gap-2">
-                            <div className="w-6 h-6 bg-zinc-700 rounded-full" />
-                            <span className="text-xs font-bold text-zinc-500">Usuário Anônimo</span>
-                        </div>
-                    </div>
-                    <div className="bg-zinc-900/30 border border-zinc-800 p-4 rounded-xl flex items-center justify-center text-zinc-500 text-sm min-h-[100px]">
-                        Mais depoimentos em breve...
-                    </div>
-                </div>
-            </div>
-        )}
+                    ))
+                ) : (
+                    <p className="text-zinc-500">Nenhum depoimento pendente.</p>
+                )}
+             </div>
+          )}
+        </div>
       </div>
     </div>
   );
