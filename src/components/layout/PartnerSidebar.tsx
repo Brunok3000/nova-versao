@@ -46,6 +46,13 @@ const PARTNER_DESKTOP_NAV_ITEMS = [
   }
 ];
 
+// Links simplificados para o sidebar do parceiro
+const PARTNER_SIMPLIFIED_NAV_ITEMS = [
+  { to: '/partner/portal', label: 'Portal', icon: Home },
+  { to: '/partner/social-feed', label: 'Social', icon: Briefcase },
+  { to: '/partner/settings', label: 'Configurações', icon: Settings },
+];
+
 const NavItem = ({ to, label, icon: Icon, badge }) => {
   const location = useLocation();
   const isActive = location.pathname.startsWith(to);
@@ -67,7 +74,13 @@ const NavItem = ({ to, label, icon: Icon, badge }) => {
   );
 };
 
-const PartnerSidebar = () => {
+interface PartnerSidebarProps {
+  simplified?: boolean;
+}
+
+const PartnerSidebar = ({ simplified = false }: PartnerSidebarProps) => {
+  const navItemsToRender = simplified ? PARTNER_SIMPLIFIED_NAV_ITEMS : PARTNER_DESKTOP_NAV_ITEMS;
+
   return (
     <aside className="hidden lg:flex w-64 h-screen fixed top-0 left-0 bg-zinc-950 border-r border-zinc-900 p-4 flex-col">
       {/* Logo */}
@@ -78,33 +91,41 @@ const PartnerSidebar = () => {
           </span>
       </div>
 
-      {/* User Profile */}
-      <div className="flex items-center gap-3 mb-6 px-2">
-        <Avatar className="w-10 h-10 border-2 border-primary/50">
-            <AvatarImage src={PARTNER_USER.avatar} />
-            <AvatarFallback>{PARTNER_USER.name.charAt(0)}</AvatarFallback>
-        </Avatar>
-        <div>
-            <p className="font-bold text-white text-sm">{PARTNER_USER.name}</p>
-            <p className="text-xs text-zinc-400">{PARTNER_USER.accountType === 'partner' ? 'Parceiro' : 'Usuário'}</p>
+      {/* User Profile (Hidden in simplified view) */}
+      {!simplified && (
+        <div className="flex items-center gap-3 mb-6 px-2">
+          <Avatar className="w-10 h-10 border-2 border-primary/50">
+              <AvatarImage src={PARTNER_USER.avatar} />
+              <AvatarFallback>{PARTNER_USER.name.charAt(0)}</AvatarFallback>
+          </Avatar>
+          <div>
+              <p className="font-bold text-white text-sm">{PARTNER_USER.name}</p>
+              <p className="text-xs text-zinc-400">{PARTNER_USER.accountType === 'partner' ? 'Parceiro' : 'Usuário'}</p>
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Navigation */}
       <nav className="flex-1 flex flex-col gap-6 overflow-y-auto custom-scrollbar">
-        {PARTNER_DESKTOP_NAV_ITEMS.map((section, index) => (
-          <div key={index}>
-            <h3 className="text-xs font-semibold text-zinc-500 uppercase tracking-wider px-4 mb-2">{section.section}</h3>
-            <div className="flex flex-col gap-1">
-              {section.links.map(link => <NavItem key={link.to} {...link} />)}
-            </div>
+        {simplified ? (
+          <div className="flex flex-col gap-1">
+            {navItemsToRender.map(link => <NavItem key={link.to} {...link} />)}
           </div>
-        ))}
+        ) : (
+          navItemsToRender.map((section, index) => (
+            <div key={index}>
+              <h3 className="text-xs font-semibold text-zinc-500 uppercase tracking-wider px-4 mb-2">{section.section}</h3>
+              <div className="flex flex-col gap-1">
+                {section.links.map(link => <NavItem key={link.to} {...link} />)}
+              </div>
+            </div>
+          ))
+        )}
       </nav>
       
       {/* Logout */}
       <div className="mt-auto">
-         <button className="w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-red-500/80 hover:text-red-500 hover:bg-red-500/10">
+         <button className="w-full flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-red-500/80 hover:text-red-500/80 hover:bg-red-500/10">
             <LogOut size={18} />
             Sair da Conta
         </button>
