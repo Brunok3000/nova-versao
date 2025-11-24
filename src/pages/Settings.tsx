@@ -401,7 +401,7 @@ export default function Settings() {
                                                     value={businessData.accountNumber}
                                                     onChange={e => setBusinessData({...businessData, accountNumber: e.target.value})}
                                                     placeholder="00000-0"
-                                                    className="w-full bg-zinc-900 border border-zinc-700 rounded-xl p-3 text-sm focus:border-primary outline-none"
+                                                    className="w-full bg-zinc-900 border border-zinc-700 rounded-xl py-3 pl-10 pr-4 text-sm focus:border-primary outline-none"
                                                 />
                                             </div>
                                         </div>
@@ -413,7 +413,7 @@ export default function Settings() {
                                                 value={businessData.pixKey}
                                                 onChange={e => setBusinessData({...businessData, pixKey: e.target.value})}
                                                 placeholder="CPF, Email ou Aleatória"
-                                                className="w-full bg-zinc-900 border border-zinc-700 rounded-xl p-3 text-sm focus:border-primary outline-none"
+                                                className="w-full bg-zinc-900 border border-zinc-700 rounded-xl py-3 pl-10 pr-4 text-sm focus:border-primary outline-none"
                                             />
                                         </div>
                                     </div>
@@ -522,7 +522,7 @@ export default function Settings() {
                                     setTimeout(() => {
                                         closeModal();
                                         if (targetUser.accountType === 'partner') {
-                                            navigate('/partner/dashboard', { replace: true });
+                                            navigate('/partner/portal', { replace: true }); // Rota corrigida aqui
                                         } else {
                                             navigate('/portal', { replace: true });
                                         }
