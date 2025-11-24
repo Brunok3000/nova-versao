@@ -6,23 +6,10 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 const NAV_LINKS = {
   main: [
-    { to: '/partner/portal', label: 'Portal Parceiro', icon: Home },
-    { to: '/partner/orders', label: 'Pedidos', icon: ShoppingCart },
-    { to: '/partner/chat', label: 'Mensagens', icon: MessageSquare, badge: 3 },
-  ],
-  storeManagement: [
-    { to: '/partner/profile', label: 'Perfil da Loja', icon: GalleryHorizontal },
-    { to: '/partner/menu', label: 'Catálogo', icon: List },
-    { to: '/partner/schedule', label: 'Agenda', icon: Calendar },
-    { to: '/partner/finance', label: 'Financeiro', icon: DollarSign },
-    { to: '/partner/marketing', label: 'Marketing', icon: Percent },
-    { to: '/partner/reports', label: 'Relatórios', icon: BarChart2 },
-    { to: '/partner/reviews', label: 'Avaliações', icon: Star },
-    { to: '/partner/pricing', label: 'Precificação IA', icon: Zap },
+    { to: '/partner/social-feed', label: 'Social', icon: Briefcase }, // Link para o feed social do parceiro
   ],
   settings: [
     { to: '/settings', label: 'Configurações', icon: Settings },
-    { to: '/help', label: 'Ajuda & Suporte', icon: LifeBuoy },
   ]
 };
 
@@ -49,7 +36,7 @@ const NavItem = ({ to, label, icon: Icon, badge }) => {
 
 const PartnerSidebar = () => {
   return (
-    <aside className="hidden lg:flex w-64 h-screen fixed top-0 left-0 bg-zinc-950 border-r border-zinc-900 p-4 flex-col"> {/* Adjusted height and removed top-16 */}
+    <aside className="hidden lg:flex w-64 h-screen fixed top-0 left-0 bg-zinc-950 border-r border-zinc-900 p-4 flex-col">
       {/* Logo */}
       <div className="p-6 flex items-center gap-3">
           <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-secondary flex-shrink-0 shadow-lg shadow-primary/20" />
@@ -76,12 +63,6 @@ const PartnerSidebar = () => {
           <h3 className="text-xs font-semibold text-zinc-500 uppercase tracking-wider px-4 mb-2">Principal</h3>
           <div className="flex flex-col gap-1">
             {NAV_LINKS.main.map(link => <NavItem key={link.to} {...link} />)}
-          </div>
-        </div>
-        <div>
-          <h3 className="text-xs font-semibold text-zinc-500 uppercase tracking-wider px-4 mb-2">Gerenciamento da Loja</h3>
-          <div className="flex flex-col gap-1">
-            {NAV_LINKS.storeManagement.map(link => <NavItem key={link.to} {...link} />)}
           </div>
         </div>
         <div>
