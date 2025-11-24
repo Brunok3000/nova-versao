@@ -57,6 +57,17 @@ export interface Testimonial {
   timestamp: string;
 }
 
+// Nova interface para avaliações de itens (restaurantes, produtos, etc.)
+export interface ItemReview {
+  id: string;
+  author: User;
+  rating: number; // 1 a 5 estrelas
+  title: string;
+  comment: string;
+  photos?: string[]; // URLs das fotos
+  timestamp: string;
+}
+
 export interface Coordinates {
   lat: number;
   lng: number;
@@ -72,6 +83,7 @@ export interface Restaurant {
   minOrder: number;
   hasFreeDelivery: boolean;
   coordinates?: Coordinates;
+  reviews?: ItemReview[]; // Adicionado
 }
 
 export interface TicketOption {
@@ -93,6 +105,7 @@ export interface Event {
   category: string;
   tickets: TicketOption[];
   coordinates?: Coordinates;
+  reviews?: ItemReview[]; // Adicionado
 }
 
 export interface RoomOption {
@@ -115,6 +128,7 @@ export interface Place {
   description?: string;
   rooms: RoomOption[];
   coordinates?: Coordinates;
+  reviews?: ItemReview[]; // Adicionado
 }
 
 export interface Service {
@@ -126,6 +140,7 @@ export interface Service {
   address: string;
   isOpen: boolean;
   coordinates?: Coordinates;
+  reviews?: ItemReview[]; // Adicionado
 }
 
 export interface Product {
@@ -138,6 +153,7 @@ export interface Product {
   colors?: string[];
   sizes?: string[];
   description?: string;
+  reviews?: ItemReview[]; // Adicionado
 }
 
 export interface Chat {
