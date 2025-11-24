@@ -4,7 +4,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { 
   Utensils, Calendar, Map, ArrowRight, Search, Sparkles, 
   CalendarClock, ShoppingBag, SlidersHorizontal, X, MapPin, Navigation,
-  ChevronDown, Filter, Check, Layers
+  ChevronDown, Filter, Check, Layers, Briefcase // Importar Briefcase
 } from 'lucide-react';
 import { RESTAURANTS, EVENTS, PORTAL_CATEGORIES, SUB_FILTERS_DATA } from '../data/mock';
 import { cn } from '../lib/utils';
@@ -29,6 +29,7 @@ const QUICK_ACCESS = [
   { label: 'Eventos', icon: Calendar, color: 'bg-orange-500', path: '/events', desc: 'Shows e Teatros' },
   { label: 'Viajar', icon: Map, color: 'bg-emerald-500', path: '/travel', desc: 'Hotéis e Experiências' },
   { label: 'Comprar', icon: ShoppingBag, color: 'bg-pink-500', path: '/shop', desc: 'Produtos de Parceiros' },
+  { label: 'Parceiros', icon: Briefcase, color: 'bg-purple-500', path: '/search?type=partner', desc: 'Encontre Fornecedores B2B' }, // Novo item
 ];
 
 export default function Portal() {
@@ -135,7 +136,7 @@ export default function Portal() {
         </motion.div>
 
         {/* Quick Access Grid */}
-        <motion.div variants={item} className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+        <motion.div variants={item} className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4"> {/* Alterado para 6 colunas */}
           {QUICK_ACCESS.map((card) => (
             <Link 
               key={card.label} 
@@ -251,7 +252,8 @@ export default function Portal() {
                                 className="w-full flex items-center justify-between px-4 py-3 hover:bg-zinc-800 transition-colors text-left"
                               >
                                 <div className="flex items-center gap-3">
-                                  <category.icon size={16} className={selectedMainCategory === category.id ? "text-primary" : "text-zinc-500"} />
+                                  {/* Renderiza o ícone da categoria */}
+                                  {React.createElement(category.icon, { size: 16, className: selectedMainCategory === category.id ? "text-primary" : "text-zinc-500" })}
                                   <span className={cn("text-sm", selectedMainCategory === category.id ? "text-white font-medium" : "text-zinc-400")}>
                                     {category.name}
                                   </span>
