@@ -18,26 +18,19 @@ import { Layers, Utensils, Calendar, Map, ShoppingBag, Briefcase, Scissors } fro
 // Mock Users
 export const CURRENT_USER: User = {
   id: 'u1',
-  name: 'Você',
-  handle: '@voce',
-  avatar: 'https://randomuser.me/api/portraits/men/1.jpg',
+  name: 'Bruno',
+  handle: '@bruno_user',
+  avatar: 'https://randomuser.me/api/portraits/men/3.jpg', // Usando avatar do Bruno
   followers: 1200,
   following: 300,
   isVerified: true,
   isFollowing: false,
   friendshipStatus: 'none',
-  accountType: 'partner', // ALTERADO PARA 'partner'
+  accountType: 'user', // ALTERADO PARA 'user'
   bio: 'Entusiasta de tecnologia e inovação. Sempre em busca de novas experiências.',
   location: 'São Paulo, Brasil',
   website: 'https://seusite.com',
-  businessInfo: {
-    businessName: 'Minha Loja Parceira',
-    businessCategory: 'Restaurante',
-    servicesOffered: ['Delivery', 'Retirada'],
-    contactEmail: 'contato@minhalojaparceira.com',
-    contactPhone: '+55 11 98765-4321',
-    productsOffered: ['Pizza', 'Hamburguer', 'Bebidas'], // Adicionado para exemplo B2B
-  },
+  // Removido businessInfo, pois Bruno é um usuário final
 };
 
 export const USERS: User[] = [
@@ -58,9 +51,9 @@ export const USERS: User[] = [
   },
   {
     id: 'u3',
-    name: 'Bruno Costa',
-    handle: '@brunocosta',
-    avatar: 'https://randomuser.me/api/portraits/men/3.jpg',
+    name: 'Carlos Eduardo', // Alterado para Carlos Eduardo para evitar conflito com Bruno
+    handle: '@carloseduardo',
+    avatar: 'https://randomuser.me/api/portraits/men/5.jpg', // Usando outro avatar
     followers: 800,
     following: 200,
     isVerified: false,
@@ -446,7 +439,7 @@ export const CHATS: Chat[] = [
   },
   {
     chatId: 'chat2',
-    customerName: 'Bruno Costa',
+    customerName: 'Bruno Costa', // Alterado para Bruno Costa
     customerAvatar: 'https://randomuser.me/api/portraits/men/3.jpg',
     lastMessage: 'Qual o horário de funcionamento hoje?',
     timestamp: '2023-11-07T09:15:00Z',
@@ -480,7 +473,7 @@ export const CHAT_MESSAGES: Message[] = [
     id: 'msg2',
     text: 'Olá Alice! O pedido #1234 está a caminho e deve chegar em 15 minutos.',
     timestamp: '2023-11-07T10:30:00Z',
-    senderId: 'u1', // CURRENT_USER (Partner)
+    senderId: 'p_u1', // PARTNER_USER (Partner)
   },
 ];
 
