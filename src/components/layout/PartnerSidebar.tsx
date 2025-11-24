@@ -79,6 +79,9 @@ interface PartnerSidebarProps {
 }
 
 const PartnerSidebar = ({ simplified = false }: PartnerSidebarProps) => {
+  const location = useLocation();
+  console.log('PartnerSidebar - simplified prop:', simplified, 'Current path:', location.pathname); // DEBUG LOG
+
   const navItemsToRender = simplified ? PARTNER_SIMPLIFIED_NAV_ITEMS : PARTNER_DESKTOP_NAV_ITEMS;
 
   return (
@@ -90,6 +93,13 @@ const PartnerSidebar = ({ simplified = false }: PartnerSidebarProps) => {
             Rede<span className="text-primary">.</span>
           </span>
       </div>
+
+      {/* Conditional Title for Simplified Sidebar */}
+      {simplified && (
+        <div className="px-4 mb-4">
+          <h3 className="text-xs font-semibold text-zinc-500 uppercase tracking-wider">Navegação Rápida</h3>
+        </div>
+      )}
 
       {/* User Profile (Hidden in simplified view) */}
       {!simplified && (
