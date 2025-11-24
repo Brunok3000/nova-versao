@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Plus, Edit2, Trash2, Image as ImageIcon, Search, X, Check, Power, Package, Palette, Ruler, Clock, Calendar, MapPin, Users, Bed } from 'lucide-react';
+import React, { useState, useMemo, useEffect } from 'react';
+import { Plus, Edit2, Trash2, Image as ImageIcon, Search, X, Check, Power, Package, Palette, Ruler, Clock, Calendar, MapPin, Users, Bed, Layers, Percent, DollarSign, Info } from 'lucide-react';
 import { formatCurrency, cn } from '../../lib/utils';
 import { usePartner, MenuItem, ItemType } from '../../context/PartnerContext';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -27,8 +27,83 @@ export default function PartnerMenu() {
     date: '',
     location: '',
     capacity: '',
-    amenities: ''
+    amenities: '',
+    ingredients: '',
+    calories: '',
+    prepTime: '',
+    servingSize: '',
+    isVegan: false,
+    isGlutenFree: false,
+    isSpicy: false,
+    isPopular: false,
   });
+
+  // Estados específicos para combos
+  const [selectedComboItems, setSelectedComboItems] = useState<number[]>([]);
+  const [comboDiscountType, setComboDiscountType] = useState<'percentage' | 'fixed'>('percentage');
+  const [comboDiscountValue, setComboDiscountValue] = useState('');
+
+  // Resetar estados do formulário e combo ao abrir/fechar modal
+  useEffect(() => {
+    if (!isModalOpen) {
+      setFormData({ 
+        type: 'food', name: '', price: '', category: '', description: '', image: '', 
+        stock: '', colors: '', sizes: '', duration: '', date: '', location: '', 
+        capacity: '', amenities: '', ingredients: '', calories: '', prepTime: '', 
+        servingSize: '', isVegan: false, isGlutenFree: false, isSpicy: false, isPopular: false,
+      });
+      setSelectedComboItems([]);
+      setComboDiscountType('percentage');
+      setComboDiscountValue('');
+    }
+  }, [isModalOpen]);
+
+  // Preencher formulário ao editar
+  useEffect(() => {
+    if (editingItem) {
+      setFormData({
+        type: editingItem.type,
+        name: editingItem.name,
+        price: editingItem.price.toString(),
+        category: editingItem.category,
+        description: editingItem.description || '',
+        image: editingItem.image || '',
+        stock: editingItem.stock ? editingItem.stock.toString() : '',
+        colors: editingItem.colors ? editingItem.colors.join(', ') : '',
+        sizes: editingItem.sizes ? editingItem.sizes.join(', ') : '',
+        duration: editingItem.duration || '',
+        date: editingItem.date || '',
+        location: editingItem.location || '',
+        capacity: editingItem.capacity ? editingItem.capacity.toString() : '',
+        amenities: editingItem.amenities ? editingItem.amenities.join(', ') : '',
+        ingredients: editingItem.ingredients || '',
+        calories: editingItem.calories ? editingItem.calories.toString() : '',
+        prepTime: editingItem.prepTime ? editingItem.prepTime.toString() : '',
+        servingSize: editingItem.servingSize ? editingItem.servingSize.toString() : '',
+        isVegan: editingItem.isVegan || false,
+        isGlutenFree: editingItem.isGlutenFree || false,
+        isSpicy: editingItem.isSpicy || false,
+        isPopular: editingItem.isPopular || false,
+      });
+      if (editingItem.type === 'combo' && editingItem.comboItems) {
+        const ids = editingItem.comboItems.map(comboName => menuItems.find(item => item.name === comboName)?.id).filter((id): id is number => id !== undefined);
+        setSelectedComboItems(ids);
+        // Calcular o desconto aplicado para preencher os campos de desconto
+        const sumOfComboItems = ids.reduce((sum, id) => sum + (menuItems.find(item => item.id === id)?.price || 0), 0);
+        const actualPrice = editingItem.price;
+        if (sumOfComboItems > 0 && actualPrice < sumOfComboItems) {
+          const diff = sumOfComboItems - actualPrice;
+          if (diff / sumOfComboItems * 100 === Math.round(diff / sumOfComboItems * 100)) { // Se for porcentagem exata
+            setComboDiscountType('percentage');
+            setComboDiscountValue(((diff / sumOfComboItems) * 100).toFixed(0));
+          } else { // Senão, assume valor fixo
+            setComboDiscountType('fixed');
+            setComboDiscountValue(diff.toFixed(2));
+          }
+        }
+      }
+    }
+  }, [editingItem, menuItems]);
 
   const filteredItems = menuItems.filter(item => 
     item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -36,41 +111,41 @@ export default function PartnerMenu() {
   );
 
   const openModal = (item?: MenuItem) => {
-    if (item) {
-      setEditingItem(item);
-      setFormData({
-        type: item.type,
-        name: item.name,
-        price: item.price.toString(),
-        category: item.category,
-        description: item.description || '',
-        image: item.image || '',
-        stock: item.stock ? item.stock.toString() : '',
-        colors: item.colors ? item.colors.join(', ') : '',
-        sizes: item.sizes ? item.sizes.join(', ') : '',
-        duration: item.duration || '',
-        date: item.date || '',
-        location: item.location || '',
-        capacity: item.capacity ? item.capacity.toString() : '',
-        amenities: item.amenities ? item.amenities.join(', ') : ''
-      });
-    } else {
-      setEditingItem(null);
-      setFormData({ 
-        type: 'food',
-        name: '', price: '', category: '', description: '', image: '', 
-        stock: '', colors: '', sizes: '', duration: '', date: '', 
-        location: '', capacity: '', amenities: ''
-      });
-    }
+    setEditingItem(item || null);
     setIsModalOpen(true);
   };
+
+  // Calcula o preço sugerido para combos
+  const suggestedComboPrice = useMemo(() => {
+    return selectedComboItems.reduce((sum, id) => sum + (menuItems.find(item => item.id === id)?.price || 0), 0);
+  }, [selectedComboItems, menuItems]);
+
+  // Atualiza o preço do combo no formulário com base nos itens e desconto
+  useEffect(() => {
+    if (formData.type !== 'combo') return;
+
+    let calculatedPrice = suggestedComboPrice;
+    const discountVal = parseFloat(comboDiscountValue.replace(',', '.'));
+
+    if (!isNaN(discountVal) && discountVal > 0) {
+      if (comboDiscountType === 'percentage') {
+        calculatedPrice -= calculatedPrice * (discountVal / 100);
+      } else {
+        calculatedPrice -= discountVal;
+      }
+    }
+    setFormData(prev => ({ ...prev, price: Math.max(0, calculatedPrice).toFixed(2) }));
+  }, [selectedComboItems, comboDiscountValue, comboDiscountType, formData.type, suggestedComboPrice]);
+
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const priceNum = parseFloat(formData.price.replace(',', '.'));
     const stockNum = formData.stock ? parseInt(formData.stock) : undefined;
     const capacityNum = formData.capacity ? parseInt(formData.capacity) : undefined;
+    const caloriesNum = formData.calories ? parseInt(formData.calories) : undefined;
+    const prepTimeNum = formData.prepTime ? parseInt(formData.prepTime) : undefined;
+    const servingSizeNum = formData.servingSize ? parseInt(formData.servingSize) : undefined;
     
     const colorsArray = formData.colors ? formData.colors.split(',').map(c => c.trim()).filter(c => c) : undefined;
     const sizesArray = formData.sizes ? formData.sizes.split(',').map(s => s.trim()).filter(s => s) : undefined;
@@ -81,22 +156,35 @@ export default function PartnerMenu() {
         name: formData.name,
         price: priceNum,
         category: formData.category,
-        description: formData.description,
+        description: formData.description || undefined,
         image: formData.image || null,
+        active: true, // Novos itens são ativos por padrão
     };
 
     // Adicionar campos baseados no tipo
-    if (formData.type === 'product' || formData.type === 'food') {
+    if (formData.type === 'food' || formData.type === 'product') {
         itemData.stock = stockNum;
         itemData.colors = colorsArray;
         itemData.sizes = sizesArray;
+        itemData.ingredients = formData.ingredients || undefined;
+        itemData.calories = caloriesNum;
+        itemData.prepTime = prepTimeNum;
+        itemData.servingSize = servingSizeNum;
+        itemData.isVegan = formData.isVegan;
+        itemData.isGlutenFree = formData.isGlutenFree;
+        itemData.isSpicy = formData.isSpicy;
+        itemData.isPopular = formData.isPopular;
+    }
+    if (formData.type === 'combo') {
+      itemData.comboItems = selectedComboItems.map(id => menuItems.find(item => item.id === id)?.name).filter((name): name is string => name !== undefined);
+      itemData.isPopular = formData.isPopular;
     }
     if (formData.type === 'service') {
-        itemData.duration = formData.duration;
+        itemData.duration = formData.duration || undefined;
     }
     if (formData.type === 'event') {
-        itemData.date = formData.date;
-        itemData.location = formData.location;
+        itemData.date = formData.date || undefined;
+        itemData.location = formData.location || undefined;
     }
     if (formData.type === 'accommodation') {
         itemData.capacity = capacityNum;
@@ -106,10 +194,7 @@ export default function PartnerMenu() {
     if (editingItem) {
       updateMenuItem(editingItem.id, itemData);
     } else {
-      addMenuItem({
-        ...itemData,
-        active: true
-      });
+      addMenuItem(itemData);
     }
     setIsModalOpen(false);
   };
@@ -121,6 +206,7 @@ export default function PartnerMenu() {
           case 'service': return <Clock size={14} />;
           case 'event': return <Calendar size={14} />;
           case 'accommodation': return <Bed size={14} />;
+          case 'combo': return <Layers size={14} />;
       }
   };
 
@@ -131,6 +217,7 @@ export default function PartnerMenu() {
           case 'service': return 'Serviço';
           case 'event': return 'Evento';
           case 'accommodation': return 'Acomodação';
+          case 'combo': return 'Combo';
       }
   };
 
@@ -206,6 +293,7 @@ export default function PartnerMenu() {
                                     {item.type === 'event' && item.date && `Data: ${item.date}`}
                                     {(item.type === 'product' || item.type === 'food') && item.stock && `Estoque: ${item.stock}`}
                                     {item.type === 'accommodation' && item.capacity && `Cap: ${item.capacity} pessoas`}
+                                    {item.type === 'combo' && item.comboItems && `Itens: ${item.comboItems.length}`}
                                 </td>
                                 <td className="p-4">
                                     <button 
@@ -291,6 +379,7 @@ export default function PartnerMenu() {
                                     <option value="service">Serviço (Agendamento)</option>
                                     <option value="event">Evento (Ingresso)</option>
                                     <option value="accommodation">Acomodação (Diária)</option>
+                                    <option value="combo">Combo</option>
                                 </select>
                             </div>
 
@@ -316,8 +405,16 @@ export default function PartnerMenu() {
                                         value={formData.price}
                                         onChange={e => setFormData({...formData, price: e.target.value})}
                                         placeholder="0.00"
-                                        className="w-full bg-zinc-900 border border-zinc-700 rounded-xl p-3 text-sm focus:border-primary outline-none text-white"
+                                        className={cn(
+                                          "w-full bg-zinc-900 border border-zinc-700 rounded-xl p-3 text-sm focus:border-primary outline-none text-white",
+                                          formData.type === 'combo' && parseFloat(formData.price) < suggestedComboPrice && "bg-emerald-900/20 border-emerald-700 text-emerald-300"
+                                        )}
                                     />
+                                    {formData.type === 'combo' && suggestedComboPrice > 0 && parseFloat(formData.price) < suggestedComboPrice && (
+                                      <p className="text-xs text-emerald-500 mt-1 flex items-center gap-1">
+                                        <Info size={12} /> Economia de {formatCurrency(suggestedComboPrice - parseFloat(formData.price))}
+                                      </p>
+                                    )}
                                 </div>
                                 <div className="space-y-2">
                                     <label className="text-xs font-bold text-zinc-500 uppercase">Categoria</label>
@@ -371,6 +468,137 @@ export default function PartnerMenu() {
                                             </div>
                                         </>
                                     )}
+                                    <div className="space-y-2">
+                                        <label className="text-xs font-bold text-zinc-500 uppercase">Ingredientes</label>
+                                        <textarea 
+                                            value={formData.ingredients}
+                                            onChange={e => setFormData({...formData, ingredients: e.target.value})}
+                                            placeholder="Lista de ingredientes separados por vírgula"
+                                            className="w-full bg-zinc-900 border border-zinc-700 rounded-xl p-3 text-sm focus:border-primary outline-none resize-none h-20 text-white"
+                                        />
+                                    </div>
+                                    <div className="grid grid-cols-3 gap-4">
+                                        <div className="space-y-2">
+                                            <label className="text-xs font-bold text-zinc-500 uppercase">Calorias</label>
+                                            <input 
+                                                type="number"
+                                                value={formData.calories}
+                                                onChange={e => setFormData({...formData, calories: e.target.value})}
+                                                placeholder="kcal"
+                                                className="w-full bg-zinc-900 border border-zinc-700 rounded-xl p-3 text-sm focus:border-primary outline-none text-white"
+                                            />
+                                        </div>
+                                        <div className="space-y-2">
+                                            <label className="text-xs font-bold text-zinc-500 uppercase">Preparo (min)</label>
+                                            <input 
+                                                type="number"
+                                                value={formData.prepTime}
+                                                onChange={e => setFormData({...formData, prepTime: e.target.value})}
+                                                placeholder="min"
+                                                className="w-full bg-zinc-900 border border-zinc-700 rounded-xl p-3 text-sm focus:border-primary outline-none text-white"
+                                            />
+                                        </div>
+                                        <div className="space-y-2">
+                                            <label className="text-xs font-bold text-zinc-500 uppercase">Serve (pessoas)</label>
+                                            <input 
+                                                type="number"
+                                                value={formData.servingSize}
+                                                onChange={e => setFormData({...formData, servingSize: e.target.value})}
+                                                placeholder="1"
+                                                className="w-full bg-zinc-900 border border-zinc-700 rounded-xl p-3 text-sm focus:border-primary outline-none text-white"
+                                            />
+                                        </div>
+                                    </div>
+                                    <div className="grid grid-cols-2 gap-4">
+                                        <label className="flex items-center gap-2 text-sm text-zinc-300">
+                                            <input type="checkbox" checked={formData.isVegan} onChange={() => setFormData(prev => ({...prev, isVegan: !prev.isVegan}))} className="w-4 h-4 rounded bg-zinc-800 border-zinc-700 text-primary focus:ring-primary" />
+                                            Vegano
+                                        </label>
+                                        <label className="flex items-center gap-2 text-sm text-zinc-300">
+                                            <input type="checkbox" checked={formData.isGlutenFree} onChange={() => setFormData(prev => ({...prev, isGlutenFree: !prev.isGlutenFree}))} className="w-4 h-4 rounded bg-zinc-800 border-zinc-700 text-primary focus:ring-primary" />
+                                            Sem Glúten
+                                        </label>
+                                        <label className="flex items-center gap-2 text-sm text-zinc-300">
+                                            <input type="checkbox" checked={formData.isSpicy} onChange={() => setFormData(prev => ({...prev, isSpicy: !prev.isSpicy}))} className="w-4 h-4 rounded bg-zinc-800 border-zinc-700 text-primary focus:ring-primary" />
+                                            Picante
+                                        </label>
+                                        <label className="flex items-center gap-2 text-sm text-zinc-300">
+                                            <input type="checkbox" checked={formData.isPopular} onChange={() => setFormData(prev => ({...prev, isPopular: !prev.isPopular}))} className="w-4 h-4 rounded bg-zinc-800 border-zinc-700 text-primary focus:ring-primary" />
+                                            Popular
+                                        </label>
+                                    </div>
+                                </div>
+                            )}
+
+                            {/* Combo */}
+                            {formData.type === 'combo' && (
+                                <div className="p-4 bg-zinc-900/50 rounded-xl border border-zinc-800 space-y-4 animate-fade-in">
+                                    <div className="space-y-2">
+                                        <label className="text-xs font-bold text-zinc-500 uppercase flex items-center gap-2"><Layers size={12} /> Itens do Combo</label>
+                                        <div className="grid grid-cols-1 gap-2 max-h-40 overflow-y-auto custom-scrollbar bg-zinc-900 border border-zinc-700 rounded-xl p-3">
+                                            {menuItems.filter(item => item.type !== 'combo').map(item => (
+                                                <label key={item.id} className="flex items-center gap-3 text-sm text-zinc-300 cursor-pointer hover:bg-zinc-800 p-2 rounded-lg transition-colors">
+                                                    <input 
+                                                        type="checkbox" 
+                                                        checked={selectedComboItems.includes(item.id)}
+                                                        onChange={() => {
+                                                            setSelectedComboItems(prev => 
+                                                                prev.includes(item.id) 
+                                                                    ? prev.filter(id => id !== item.id) 
+                                                                    : [...prev, item.id]
+                                                            );
+                                                        }}
+                                                        className="w-4 h-4 rounded bg-zinc-800 border-zinc-700 text-primary focus:ring-primary"
+                                                    />
+                                                    <span className="flex-1">{item.name}</span>
+                                                    <span className="text-xs text-zinc-500">{formatCurrency(item.price)}</span>
+                                                </label>
+                                            ))}
+                                        </div>
+                                        <p className="text-xs text-zinc-500 mt-1">Soma dos itens: <strong className="text-white">{formatCurrency(suggestedComboPrice)}</strong></p>
+                                    </div>
+                                    <div className="space-y-2">
+                                        <label className="text-xs font-bold text-zinc-500 uppercase flex items-center gap-2"><Percent size={12} /> Desconto (Opcional)</label>
+                                        <div className="flex gap-2">
+                                            <div className="relative flex-1">
+                                                {comboDiscountType === 'percentage' ? (
+                                                    <Percent className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500" size={16} />
+                                                ) : (
+                                                    <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500" size={16} />
+                                                )}
+                                                <input 
+                                                    type="number"
+                                                    step="0.01"
+                                                    value={comboDiscountValue}
+                                                    onChange={e => setComboDiscountValue(e.target.value)}
+                                                    placeholder="0"
+                                                    className="w-full bg-zinc-900 border border-zinc-700 rounded-xl py-3 pl-10 pr-4 text-sm focus:border-primary outline-none text-white"
+                                                />
+                                            </div>
+                                            <div className="flex bg-zinc-900 border border-zinc-700 rounded-xl p-1">
+                                                <button 
+                                                    type="button"
+                                                    onClick={() => setComboDiscountType('percentage')}
+                                                    className={cn(
+                                                        "px-3 py-2 rounded-lg text-xs font-bold transition-colors",
+                                                        comboDiscountType === 'percentage' ? "bg-zinc-800 text-white" : "text-zinc-500 hover:text-zinc-300"
+                                                    )}
+                                                >%</button>
+                                                <button 
+                                                    type="button"
+                                                    onClick={() => setComboDiscountType('fixed')}
+                                                    className={cn(
+                                                        "px-3 py-2 rounded-lg text-xs font-bold transition-colors",
+                                                        comboDiscountType === 'fixed' ? "bg-zinc-800 text-white" : "text-zinc-500 hover:text-zinc-300"
+                                                    )}
+                                                >R$</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <label className="flex items-center gap-2 text-sm text-zinc-300">
+                                        <input type="checkbox" checked={formData.isPopular} onChange={() => setFormData(prev => ({...prev, isPopular: !prev.isPopular}))} className="w-4 h-4 rounded bg-zinc-800 border-zinc-700 text-primary focus:ring-primary" />
+                                        Popular
+                                    </label>
                                 </div>
                             )}
 
