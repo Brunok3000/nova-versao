@@ -5,10 +5,10 @@ import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 
 const PARTNER_NAV_ITEMS = [
-  { to: '/partner/portal', label: 'Portal', icon: Home },
   { to: '/partner/orders', label: 'Pedidos', icon: ShoppingCart },
-  { to: '/partner/menu', label: 'Catálogo', icon: List, isMain: true }, // Central item
   { to: '/partner/finance', label: 'Financeiro', icon: DollarSign },
+  { to: '/partner/portal', label: 'Portal', icon: Home, isMain: true }, // Novo item central para o Portal
+  { to: '/partner/menu', label: 'Catálogo', icon: List }, 
   { to: '/partner/chat', label: 'Mensagens', icon: MessageSquare },
 ];
 
