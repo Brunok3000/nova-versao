@@ -543,8 +543,8 @@ export const SUB_FILTERS_DATA: Record<string, { label: string; options: string[]
 // Mock data for Partner User (used in chat and other partner-specific contexts)
 export const PARTNER_USER: User = {
   id: 'p_u1',
-  name: 'Minha Loja Parceira',
-  handle: '@minhalojaparceira',
+  name: 'Loja do Bruno', // RENOMEADO
+  handle: '@lojadobruno', // HANDLE ATUALIZADO
   avatar: 'https://source.unsplash.com/random/100x100?store-logo',
   followers: 1500,
   following: 50,
@@ -554,13 +554,13 @@ export const PARTNER_USER: User = {
   accountType: 'partner',
   bio: 'Oferecendo os melhores produtos e serviços com qualidade e agilidade.',
   location: 'São Paulo, Brasil',
-  website: 'https://minhalojaparceira.com',
+  website: 'https://lojadobruno.com', // WEBSITE ATUALIZADO
   businessInfo: {
-    businessName: 'Minha Loja Parceira',
+    businessName: 'Loja do Bruno', // RENOMEADO
     businessCategory: 'Restaurante',
     servicesOffered: ['Delivery', 'Retirada'],
     productsOffered: ['Ingredientes Frescos', 'Bebidas'],
-    contactEmail: 'contato@minhalojaparceira.com',
+    contactEmail: 'contato@lojadobruno.com', // EMAIL ATUALIZADO
     contactPhone: '+55 11 98765-4321',
   },
 };
