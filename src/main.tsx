@@ -7,21 +7,24 @@ import { ToastProvider } from './context/ToastContext.tsx';
 import { CartProvider } from './context/CartContext.tsx';
 import { FavoritesProvider } from './context/FavoritesContext.tsx';
 import { SocialProvider } from './context/SocialContext.tsx';
-import { PartnerProvider } from './context/PartnerContext.tsx'; // Importar PartnerProvider
+import { PartnerProvider } from './context/PartnerContext.tsx';
+import { NotificationProvider } from './context/NotificationContext.tsx'; // Importar NotificationProvider
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <AppProvider>
       <ToastProvider>
-        <PartnerProvider> {/* Envolvendo o App com PartnerProvider */}
-          <SocialProvider>
-            <FavoritesProvider>
-              <CartProvider>
-                <App />
-              </CartProvider>
-            </FavoritesProvider>
-          </SocialProvider>
-        </PartnerProvider>
+        <NotificationProvider> {/* Adicionando NotificationProvider aqui */}
+          <PartnerProvider>
+            <SocialProvider>
+              <FavoritesProvider>
+                <CartProvider>
+                  <App />
+                </CartProvider>
+              </FavoritesProvider>
+            </SocialProvider>
+          </PartnerProvider>
+        </NotificationProvider>
       </ToastProvider>
     </AppProvider>
   </StrictMode>,
