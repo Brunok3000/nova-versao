@@ -1,0 +1,150 @@
+export interface User {
+  id: string;
+  name: string;
+  handle: string;
+  avatar: string;
+  followers: number;
+  following: number;
+  isVerified?: boolean;
+  isFollowing?: boolean;
+  friendshipStatus?: 'none' | 'pending' | 'friends'; 
+  accountType?: 'user' | 'partner'; // Novo campo para distinguir
+  bio?: string;
+  location?: string;
+  website?: string;
+}
+
+export interface Comment {
+  id: string;
+  user: User;
+  content: string;
+  timestamp: string;
+  likes: number;
+  isLiked: boolean;
+  dislikes: number;
+  isDisliked: boolean;
+  replies: Comment[];
+}
+
+export interface Post {
+  id: string;
+  user: User;
+  content: string;
+  image?: string;
+  likes: number;
+  isLiked: boolean;
+  dislikes: number;
+  isDisliked: boolean;
+  comments: Comment[];
+  timestamp: string;
+}
+
+export interface Testimonial {
+  id: string;
+  author: User;
+  content: string;
+  status: 'pending' | 'approved';
+  timestamp: string;
+}
+
+export interface Coordinates {
+  lat: number;
+  lng: number;
+}
+
+export interface Restaurant {
+  id: string;
+  name: string;
+  category: string;
+  rating: number;
+  image: string;
+  deliveryTime: string;
+  minOrder: number;
+  hasFreeDelivery: boolean;
+  coordinates?: Coordinates;
+}
+
+export interface TicketOption {
+  id: string;
+  name: string;
+  sector: string;
+  price: number;
+  description?: string;
+  available: number;
+}
+
+export interface Event {
+  id: string;
+  title: string;
+  date: string;
+  location: string;
+  image: string;
+  price: number;
+  category: string;
+  tickets: TicketOption[];
+  coordinates?: Coordinates;
+}
+
+export interface RoomOption {
+  id: string;
+  name: string;
+  price: number;
+  image: string;
+  capacity: number;
+  amenities: string[];
+  description: string;
+}
+
+export interface Place {
+  id: string;
+  name: string;
+  location: string;
+  rating: number;
+  image: string;
+  price: string; 
+  description?: string;
+  rooms: RoomOption[];
+  coordinates?: Coordinates;
+}
+
+export interface Service {
+  id: string;
+  name: string;
+  type: string;
+  rating: number;
+  image: string;
+  address: string;
+  isOpen: boolean;
+  coordinates?: Coordinates;
+}
+
+export interface Product {
+  id: string;
+  name: string;
+  price: number;
+  store: string;
+  image: string;
+  category: string;
+  colors?: string[];
+  sizes?: string[];
+  description?: string;
+}
+
+export interface Chat {
+  chatId: string;
+  customerName: string;
+  customerAvatar: string;
+  lastMessage: string;
+  timestamp: string;
+  unreadCount: number;
+  isPinned: boolean;
+  isMuted: boolean;
+  customerId: string;
+}
+
+export interface Message {
+  id: string;
+  text: string;
+  timestamp: string;
+  senderId: string;
+}
