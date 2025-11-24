@@ -1,3 +1,12 @@
+export interface BusinessInfo {
+  businessName?: string;
+  businessCategory?: string; // Ex: 'Restaurante', 'Fornecedor de Ingredientes', 'Agência de Eventos'
+  servicesOffered?: string[]; // Ex: ['Delivery', 'Catering', 'Consultoria']
+  productsOffered?: string[]; // Ex: ['Queijos Artesanais', 'Bebidas Premium']
+  contactEmail?: string;
+  contactPhone?: string;
+}
+
 export interface User {
   id: string;
   name: string;
@@ -8,10 +17,11 @@ export interface User {
   isVerified?: boolean;
   isFollowing?: boolean;
   friendshipStatus?: 'none' | 'pending' | 'friends'; 
-  accountType?: 'user' | 'partner'; // Novo campo para distinguir
+  accountType?: 'user' | 'partner';
   bio?: string;
   location?: string;
   website?: string;
+  businessInfo?: BusinessInfo; // Novo campo para informações de negócio
 }
 
 export interface Comment {
