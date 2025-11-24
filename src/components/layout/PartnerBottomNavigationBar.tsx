@@ -1,22 +1,21 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Home, ShoppingCart, List, DollarSign, Star, MessageSquare, User } from 'lucide-react';
+import { Home, Briefcase, Settings } from 'lucide-react'; // Importando apenas os ícones necessários
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 
+// Itens de navegação para a barra inferior do parceiro, espelhando a sidebar desktop
 const PARTNER_NAV_ITEMS = [
-  { to: '/partner/orders', label: 'Pedidos', icon: ShoppingCart },
-  { to: '/partner/finance', label: 'Financeiro', icon: DollarSign },
-  { to: '/partner/portal', label: 'Portal', icon: Home, isMain: true }, // Novo item central para o Portal
-  { to: '/partner/menu', label: 'Catálogo', icon: List }, 
-  { to: '/partner/chat', label: 'Mensagens', icon: MessageSquare },
+  { to: '/partner/social-feed', label: 'Social', icon: Briefcase },
+  { to: '/partner/portal', label: 'Portal', icon: Home, isMain: true }, 
+  { to: '/partner/settings', label: 'Config', icon: Settings },
 ];
 
 export default function PartnerBottomNavigationBar() {
   const location = useLocation();
 
   return (
-    <nav className="lg:hidden fixed bottom-4 left-4 right-4 h-16 bg-zinc-900/90 backdrop-blur-xl border border-white/10 rounded-2xl z-50 flex justify-between items-center px-2 shadow-2xl">
+    <nav className="lg:hidden fixed bottom-4 left-4 right-4 h-16 bg-zinc-900/90 backdrop-blur-xl border border-white/10 rounded-2xl z-50 flex justify-around items-center px-2 shadow-2xl"> {/* Alterado para justify-around */}
       {PARTNER_NAV_ITEMS.map((item) => {
         const isActive = location.pathname.startsWith(item.to);
         
