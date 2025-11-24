@@ -26,7 +26,7 @@ export const CURRENT_USER: User = {
   isVerified: true,
   isFollowing: false,
   friendshipStatus: 'none',
-  accountType: 'partner', // ALTERADO PARA 'partner' para iniciar como parceiro
+  accountType: 'user', // REVERTIDO PARA 'user' para iniciar como usuário final
   bio: 'Entusiasta de tecnologia e inovação. Sempre em busca de novas experiências.',
   location: 'São Paulo, Brasil',
   website: 'https://seusite.com',
