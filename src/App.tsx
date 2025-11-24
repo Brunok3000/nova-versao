@@ -1,8 +1,31 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import { PartnerProvider } from './context/PartnerContext';
-import { ToastProvider } from './context/ToastContext';
-import PartnerLayout from './layouts/PartnerLayout';
+import AppShell from './components/layout/AppShell';
+import Portal from './pages/Portal';
+import Login from './pages/auth/Login';
+import Register from './pages/auth/Register';
+import ForgotPassword from './pages/auth/ForgotPassword';
+import NotFound from './pages/NotFound';
+import SocialFeed from './pages/social/SocialFeed';
+import PublicProfile from './pages/social/PublicProfile';
+import DeliveryHome from './pages/delivery/DeliveryHome';
+import RestaurantDetails from './pages/delivery/RestaurantDetails';
+import EventsHome from './pages/events/EventsHome';
+import EventDetails from './pages/events/EventDetails';
+import TravelHome from './pages/travel/TravelHome';
+import TravelDetails from './pages/travel/TravelDetails';
+import ServicesHome from './pages/services/ServicesHome';
+import ServiceDetails from './pages/services/ServiceDetails';
+import ShopHome from './pages/shop/ShopHome';
+import ProductDetails from './pages/shop/ProductDetails';
+import Cart from './pages/Cart';
+import Activity from './pages/Activity';
+import Favorites from './pages/Favorites';
+import Notifications from './pages/Notifications';
+import Profile from './pages/Profile';
+import Settings from './pages/Settings';
+
+// Partner Pages
 import PartnerDashboard from './pages/partner/PartnerDashboard';
 import PartnerMenu from './pages/partner/PartnerMenu';
 import PartnerOrders from './pages/partner/PartnerOrders';
@@ -10,42 +33,63 @@ import PartnerReviews from './pages/partner/PartnerReviews';
 import PartnerFinance from './pages/partner/PartnerFinance';
 import PartnerMarketing from './pages/partner/PartnerMarketing';
 import PartnerAvailability from './pages/partner/PartnerAvailability';
-import PartnerSocialFeed from './pages/partner/PartnerSocialFeed'; // NOVA PÁGINA
+import PartnerReports from './pages/partner/PartnerReports';
+import SmartPricing from './pages/partner/SmartPricing';
+import PartnerProfile from './pages/partner/PartnerProfile';
+import PartnerChat from './pages/partner/PartnerChat';
+import PartnerSocialFeed from './pages/partner/PartnerSocialFeed'; // Importando a nova página
 
 function App() {
-  // Em uma aplicação real, você obteria o accountType do contexto de autenticação.
-  // Para este exercício, vamos simular que estamos sempre no contexto de parceiro.
-  const accountType = 'partner'; // Simula um usuário parceiro para este contexto
-
   return (
     <Router>
-      <ToastProvider>
-        {accountType === 'partner' ? (
-          <PartnerProvider>
-            <Routes>
-              <Route path="/partner" element={<PartnerLayout />}>
-                <Route index element={<Navigate to="dashboard" replace />} />
-                <Route path="dashboard" element={<PartnerDashboard />} />
-                <Route path="menu" element={<PartnerMenu />} />
-                <Route path="orders" element={<PartnerOrders />} />
-                <Route path="reviews" element={<PartnerReviews />} />
-                <Route path="finance" element={<PartnerFinance />} />
-                <Route path="marketing" element={<PartnerMarketing />} />
-                <Route path="availability" element={<PartnerAvailability />} />
-                <Route path="social-feed" element={<PartnerSocialFeed />} /> {/* NOVA ROTA */}
-              </Route>
-              {/* Redireciona qualquer outra rota para o dashboard do parceiro se for parceiro */}
-              <Route path="*" element={<Navigate to="/partner/dashboard" replace />} />
-            </Routes>
-          </PartnerProvider>
-        ) : (
-          // Esta parte lidaria com as rotas do usuário regular, que não estão no escopo desta solicitação
-          <Routes>
-            <Route path="/" element={<div>Aplicativo do Usuário (Não implementado)</div>} />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        )}
-      </ToastProvider>
+      <Routes>
+        {/* Rotas de Autenticação */}
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+
+        {/* Rotas Principais da Aplicação (com AppShell) */}
+        <Route path="/" element={<AppShell />}>
+          <Route index element={<Portal />} /> {/* Home do Super App */}
+
+          {/* Módulos do Cliente */}
+          <Route path="social" element={<SocialFeed />} />
+          <Route path="profile/:id" element={<PublicProfile />} />
+          <Route path="delivery" element={<DeliveryHome />} />
+          <Route path="delivery/:id" element={<RestaurantDetails />} />
+          <Route path="events" element={<EventsHome />} />
+          <Route path="events/:id" element={<EventDetails />} />
+          <Route path="travel" element={<TravelHome />} />
+          <Route path="travel/:id" element={<TravelDetails />} />
+          <Route path="services" element={<ServicesHome />} />
+          <Route path="services/:id" element={<ServiceDetails />} />
+          <Route path="shop" element={<ShopHome />} />
+          <Route path="shop/:id" element={<ProductDetails />} />
+          <Route path="cart" element={<Cart />} />
+          <Route path="activity" element={<Activity />} />
+          <Route path="favorites" element={<Favorites />} />
+          <Route path="notifications" element={<Notifications />} />
+          <Route path="profile" element={<Profile />} />
+          <Route path="settings" element={<Settings />} />
+
+          {/* Módulos do Parceiro (integrados ao AppShell) */}
+          <Route path="partner/dashboard" element={<PartnerDashboard />} />
+          <Route path="partner/menu" element={<PartnerMenu />} />
+          <Route path="partner/orders" element={<PartnerOrders />} />
+          <Route path="partner/reviews" element={<PartnerReviews />} />
+          <Route path="partner/finance" element={<PartnerFinance />} />
+          <Route path="partner/marketing" element={<PartnerMarketing />} />
+          <Route path="partner/schedule" element={<PartnerAvailability />} />
+          <Route path="partner/reports" element={<PartnerReports />} />
+          <Route path="partner/pricing" element={<SmartPricing />} />
+          <Route path="partner/profile" element={<PartnerProfile />} />
+          <Route path="partner/chat" element={<PartnerChat />} />
+          <Route path="partner/social-feed" element={<PartnerSocialFeed />} /> {/* NOVA ROTA */}
+        </Route>
+
+        {/* Catch-all para rotas não encontradas */}
+        <Route path="*" element={<NotFound />} />
+      </Routes>
     </Router>
   );
 }

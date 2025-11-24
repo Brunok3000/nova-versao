@@ -36,6 +36,7 @@ export const CURRENT_USER: User = {
     servicesOffered: ['Delivery', 'Retirada'],
     contactEmail: 'contato@minhalojaparceira.com',
     contactPhone: '+55 11 98765-4321',
+    productsOffered: ['Pizza', 'Hamburguer', 'Bebidas'], // Adicionado para exemplo B2B
   },
 };
 
@@ -88,6 +89,7 @@ export const USERS: User[] = [
       servicesOffered: ['Delivery', 'Catering'],
       contactEmail: 'contato@sabordaterra.com',
       contactPhone: '+55 11 91234-5678',
+      productsOffered: ['Marmitas', 'Sobremesas Caseiras'], // Adicionado para exemplo B2B
     },
   },
   {

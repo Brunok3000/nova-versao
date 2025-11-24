@@ -16,7 +16,7 @@ const CLIENT_NAV_ITEMS = [
   { path: '/settings', icon: Settings, label: 'Config' },
 ];
 
-// Links para Parceiro (Empresa) - ATUALIZADO COM PRECIFICAÇÃO
+// Links para Parceiro (Empresa) - ATUALIZADO COM PRECIFICAÇÃO E SOCIAL FEED
 const PARTNER_NAV_ITEMS = [
   { path: '/partner/dashboard', icon: LayoutDashboard, label: 'Painel' },
   { path: '/partner/orders', icon: ClipboardList, label: 'Pedidos' },
@@ -26,8 +26,9 @@ const PARTNER_NAV_ITEMS = [
   { path: '/partner/marketing', icon: Megaphone, label: 'Marketing' },
   { path: '/partner/finance', icon: DollarSign, label: 'Financeiro' },
   { path: '/partner/reports', icon: BarChart, label: 'Relatórios' }, 
-  { path: '/partner/pricing', icon: BrainCircuit, label: 'Precificação IA' }, // Novo
+  { path: '/partner/pricing', icon: BrainCircuit, label: 'Precificação IA' },
   { path: '/partner/reviews', icon: MessageSquare, label: 'Avaliações' },
+  { path: '/partner/social-feed', icon: User, label: 'Feed Social' }, // NOVO ITEM
   { path: '/settings', icon: Settings, label: 'Config' },
 ];
 
@@ -216,7 +217,7 @@ export default function AppShell() {
                   isActive ? "text-primary" : "text-zinc-500"
                 )}
               >
-                <item.icon size={24} strokeWidth={isActive ? 2.5 : 2} fill={isActive && (item.label === 'Favoritos' || item.label === 'Social') ? "currentColor" : "none"} />
+                <item.icon size={24} strokeWidth={isActive ? 2.5 : 2} fill={isActive && (item.label === 'Favoritos' || item.label === 'Social' || item.label === 'Feed Social') ? "currentColor" : "none"} />
               </motion.div>
               {isActive && (
                 <motion.div 

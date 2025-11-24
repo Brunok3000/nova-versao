@@ -7,13 +7,13 @@ import { ToastProvider } from './context/ToastContext.tsx';
 import { CartProvider } from './context/CartContext.tsx';
 import { FavoritesProvider } from './context/FavoritesContext.tsx';
 import { SocialProvider } from './context/SocialContext.tsx';
-import { PartnerProvider } from './context/PartnerContext.tsx';
+import { PartnerProvider } from './context/PartnerContext.tsx'; // Importar PartnerProvider
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <AppProvider>
       <ToastProvider>
-        <PartnerProvider>
+        <PartnerProvider> {/* Envolvendo o App com PartnerProvider */}
           <SocialProvider>
             <FavoritesProvider>
               <CartProvider>
