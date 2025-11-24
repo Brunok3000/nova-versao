@@ -37,7 +37,8 @@ import PartnerReports from './pages/partner/PartnerReports';
 import SmartPricing from './pages/partner/SmartPricing';
 import PartnerProfile from './pages/partner/PartnerProfile';
 import PartnerChat from './pages/partner/PartnerChat';
-import PartnerSocialFeed from './pages/partner/PartnerSocialFeed'; // Importando a nova página
+import PartnerSocialFeed from './pages/partner/PartnerSocialFeed'; 
+import HomeRedirector from './pages/HomeRedirector'; // Importando o novo componente
 
 function App() {
   return (
@@ -50,7 +51,8 @@ function App() {
 
         {/* Rotas Principais da Aplicação (com AppShell) */}
         <Route path="/" element={<AppShell />}>
-          <Route index element={<Portal />} /> {/* Home do Super App */}
+          <Route index element={<HomeRedirector />} /> {/* Redirecionador para a home correta */}
+          <Route path="portal" element={<Portal />} /> {/* Rota explícita para o Portal do cliente */}
 
           {/* Módulos do Cliente */}
           <Route path="social" element={<SocialFeed />} />
@@ -84,7 +86,7 @@ function App() {
           <Route path="partner/pricing" element={<SmartPricing />} />
           <Route path="partner/profile" element={<PartnerProfile />} />
           <Route path="partner/chat" element={<PartnerChat />} />
-          <Route path="partner/social-feed" element={<PartnerSocialFeed />} /> {/* NOVA ROTA */}
+          <Route path="partner/social-feed" element={<PartnerSocialFeed />} />
         </Route>
 
         {/* Catch-all para rotas não encontradas */}

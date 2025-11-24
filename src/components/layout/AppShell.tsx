@@ -11,7 +11,7 @@ import { useNotifications } from '../../context/NotificationContext';
 const CLIENT_NAV_ITEMS = [
   { path: '/social', icon: User, label: 'Social' },
   { path: '/favorites', icon: Heart, label: 'Favoritos' },
-  { path: '/', icon: Star, label: 'Destaques', isMain: true },
+  { path: '/portal', icon: Star, label: 'Destaques', isMain: true }, // Alterado de '/' para '/portal'
   { path: '/activity', icon: ShoppingBag, label: 'Atividades' },
   { path: '/settings', icon: Settings, label: 'Config' },
 ];
