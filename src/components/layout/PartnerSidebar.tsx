@@ -4,15 +4,47 @@ import { cn } from "@/lib/utils";
 import { PARTNER_USER } from '@/data/mock'; // Mock user
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
-const NAV_LINKS = {
-  main: [
-    { to: '/partner/portal', label: 'Portal', icon: Home }, // Novo botão para o Portal do Parceiro
-    { to: '/partner/social-feed', label: 'Social', icon: Briefcase },
-  ],
-  settings: [
-    { to: '/partner/settings', label: 'Configurações', icon: Settings },
-  ]
-};
+// Links de navegação completos para o sidebar do parceiro no desktop
+const PARTNER_DESKTOP_NAV_ITEMS = [
+  {
+    section: 'Principal',
+    links: [
+      { to: '/partner/portal', label: 'Portal', icon: Home },
+      { to: '/partner/social-feed', label: 'Social', icon: Briefcase },
+      { to: '/partner/chat', label: 'Mensagens', icon: MessageSquare },
+    ]
+  },
+  {
+    section: 'Gestão',
+    links: [
+      { to: '/partner/menu', label: 'Meu Catálogo', icon: List },
+      { to: '/partner/orders', label: 'Meus Pedidos', icon: ShoppingCart },
+      { to: '/partner/schedule', label: 'Minha Agenda', icon: Calendar },
+      { to: '/partner/profile', label: 'Perfil da Loja', icon: GalleryHorizontal },
+    ]
+  },
+  {
+    section: 'Financeiro & Marketing',
+    links: [
+      { to: '/partner/finance', label: 'Minhas Finanças', icon: DollarSign },
+      { to: '/partner/marketing', label: 'Marketing e Cupons', icon: Percent },
+    ]
+  },
+  {
+    section: 'Análise & Otimização',
+    links: [
+      { to: '/partner/reports', label: 'Relatórios', icon: BarChart2 },
+      { to: '/partner/pricing', label: 'Precificação IA', icon: Zap },
+      { to: '/partner/reviews', label: 'Avaliações', icon: Star },
+    ]
+  },
+  {
+    section: 'Configurações',
+    links: [
+      { to: '/partner/settings', label: 'Configurações', icon: Settings },
+    ]
+  }
+];
 
 const NavItem = ({ to, label, icon: Icon, badge }) => {
   const location = useLocation();
@@ -60,18 +92,14 @@ const PartnerSidebar = () => {
 
       {/* Navigation */}
       <nav className="flex-1 flex flex-col gap-6 overflow-y-auto custom-scrollbar">
-        <div>
-          <h3 className="text-xs font-semibold text-zinc-500 uppercase tracking-wider px-4 mb-2">Principal</h3>
-          <div className="flex flex-col gap-1">
-            {NAV_LINKS.main.map(link => <NavItem key={link.to} {...link} />)}
+        {PARTNER_DESKTOP_NAV_ITEMS.map((section, index) => (
+          <div key={index}>
+            <h3 className="text-xs font-semibold text-zinc-500 uppercase tracking-wider px-4 mb-2">{section.section}</h3>
+            <div className="flex flex-col gap-1">
+              {section.links.map(link => <NavItem key={link.to} {...link} />)}
+            </div>
           </div>
-        </div>
-        <div>
-          <h3 className="text-xs font-semibold text-zinc-500 uppercase tracking-wider px-4 mb-2">Conta</h3>
-          <div className="flex flex-col gap-1">
-            {NAV_LINKS.settings.map(link => <NavItem key={link.to} {...link} />)}
-          </div>
-        </div >
+        ))}
       </nav>
       
       {/* Logout */}
