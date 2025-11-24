@@ -519,7 +519,14 @@ export default function Settings() {
                                     const targetUser = currentUser.id === CURRENT_USER.id ? PARTNER_USER : CURRENT_USER;
                                     switchAccount(targetUser);
                                     addToast(`Alternando para ${targetUser.name}...`, 'info');
-                                    setTimeout(closeModal, 600);
+                                    setTimeout(() => {
+                                        closeModal();
+                                        if (targetUser.accountType === 'partner') {
+                                            navigate('/partner/dashboard', { replace: true });
+                                        } else {
+                                            navigate('/portal', { replace: true });
+                                        }
+                                    }, 600); // Delay para permitir toast e atualização de estado
                                 }} 
                                 className="flex items-center gap-3 p-3 rounded-xl border border-transparent hover:bg-zinc-800 cursor-pointer transition-colors"
                             >
