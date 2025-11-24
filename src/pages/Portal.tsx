@@ -9,6 +9,7 @@ import {
 import { RESTAURANTS, EVENTS, PORTAL_CATEGORIES, SUB_FILTERS_DATA } from '../data/mock';
 import { cn } from '../lib/utils';
 import { useToast } from '../context/ToastContext';
+import { useApp } from '../context/AppContext'; // Importar useApp
 
 const container = {
   hidden: { opacity: 0 },
@@ -23,18 +24,19 @@ const item = {
   show: { y: 0, opacity: 1 }
 };
 
-const QUICK_ACCESS = [
+const ALL_QUICK_ACCESS = [ // Renomeado para evitar conflito e permitir filtragem
   { label: 'Pedir Comida', icon: Utensils, color: 'bg-red-500', path: '/delivery', desc: 'Restaurantes e Mercados' },
   { label: 'Agendar', icon: CalendarClock, color: 'bg-blue-500', path: '/services', desc: 'Beleza, Saúde e Serviços' },
   { label: 'Eventos', icon: Calendar, color: 'bg-orange-500', path: '/events', desc: 'Shows e Teatros' },
   { label: 'Viajar', icon: Map, color: 'bg-emerald-500', path: '/travel', desc: 'Hotéis e Experiências' },
   { label: 'Comprar', icon: ShoppingBag, color: 'bg-pink-500', path: '/shop', desc: 'Produtos de Parceiros' },
-  { label: 'Parceiros', icon: Briefcase, color: 'bg-purple-500', path: '/search?type=partner', desc: 'Encontre Fornecedores B2B' }, // Novo item
+  { label: 'Parceiros', icon: Briefcase, color: 'bg-purple-500', path: '/search?type=partner', desc: 'Encontre Fornecedores B2B', forPartnerOnly: true }, // Novo item com flag
 ];
 
 export default function Portal() {
   const navigate = useNavigate();
   const { addToast } = useToast();
+  const { currentUser } = useApp(); // Usar o usuário atual
   const [query, setQuery] = useState('');
   
   // Estados do Modal e Filtros
@@ -47,6 +49,11 @@ export default function Portal() {
   // Selection States (Inicializando como null para ficar em branco)
   const [selectedMainCategory, setSelectedMainCategory] = useState<string | null>(null);
   const [selectedSubFilter, setSelectedSubFilter] = useState<string | null>(null);
+
+  // Filtrar QUICK_ACCESS baseado no tipo de usuário
+  const QUICK_ACCESS = ALL_QUICK_ACCESS.filter(card => 
+    !card.forPartnerOnly || (card.forPartnerOnly && currentUser.accountType === 'partner')
+  );
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
