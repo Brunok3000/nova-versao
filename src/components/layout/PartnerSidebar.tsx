@@ -1,5 +1,5 @@
 import { NavLink, useLocation } from 'react-router-dom';
-import { Home, ShoppingCart, List, DollarSign, Star, Percent, Calendar, MessageSquare, BarChart2, Zap, User, Settings, LifeBuoy, LogOut, GalleryHorizontal } from 'lucide-react';
+import { Home, ShoppingCart, List, DollarSign, Star, Percent, Calendar, MessageSquare, BarChart2, Zap, User, Settings, LifeBuoy, LogOut, GalleryHorizontal, Briefcase } from 'lucide-react';
 import { cn } from "@/lib/utils";
 import { PARTNER_USER } from '@/data/mock'; // Mock user
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -8,19 +8,19 @@ const NAV_LINKS = {
   main: [
     { to: '/partner/dashboard', label: 'Dashboard', icon: Home },
     { to: '/partner/orders', label: 'Pedidos', icon: ShoppingCart },
-    { to: '/partner/menu', label: 'Catálogo', icon: List },
-    { to: '/partner/schedule', label: 'Agenda', icon: Calendar },
     { to: '/partner/chat', label: 'Mensagens', icon: MessageSquare, badge: 3 },
   ],
-  growth: [
+  storeManagement: [ // NOVO GRUPO
+    { to: '/partner/profile', label: 'Perfil da Loja', icon: GalleryHorizontal },
+    { to: '/partner/menu', label: 'Catálogo', icon: List },
+    { to: '/partner/schedule', label: 'Agenda', icon: Calendar },
     { to: '/partner/finance', label: 'Financeiro', icon: DollarSign },
+    { to: '/partner/marketing', label: 'Marketing', icon: Percent },
     { to: '/partner/reports', label: 'Relatórios', icon: BarChart2 },
     { to: '/partner/reviews', label: 'Avaliações', icon: Star },
-    { to: '/partner/marketing', label: 'Marketing', icon: Percent },
-    { to: '/partner/pricing', label: 'Precificação Inteligente', icon: Zap },
+    { to: '/partner/pricing', label: 'Precificação IA', icon: Zap },
   ],
   settings: [
-    { to: '/partner/profile', label: 'Perfil da Loja', icon: GalleryHorizontal },
     { to: '/settings', label: 'Configurações', icon: Settings },
     { to: '/help', label: 'Ajuda & Suporte', icon: LifeBuoy },
   ]
@@ -71,9 +71,9 @@ const PartnerSidebar = () => {
           </div>
         </div>
         <div>
-          <h3 className="text-xs font-semibold text-zinc-500 uppercase tracking-wider px-4 mb-2">Crescimento</h3>
+          <h3 className="text-xs font-semibold text-zinc-500 uppercase tracking-wider px-4 mb-2">Gerenciamento da Loja</h3> {/* NOVO TÍTULO */}
           <div className="flex flex-col gap-1">
-            {NAV_LINKS.growth.map(link => <NavItem key={link.to} {...link} />)}
+            {NAV_LINKS.storeManagement.map(link => <NavItem key={link.to} {...link} />)} {/* NOVO GRUPO */}
           </div>
         </div>
         <div>
