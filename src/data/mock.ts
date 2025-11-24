@@ -12,6 +12,8 @@ import {
   Testimonial,
   ItemReview,
 } from '../types';
+import { Layers, Utensils, Calendar, Map, ShoppingBag, Briefcase, Scissors } from 'lucide-react';
+
 
 // Mock Users
 export const CURRENT_USER: User = {
@@ -504,3 +506,139 @@ export const TESTIMONIALS: Testimonial[] = [
     timestamp: '2023-10-10T11:30:00Z',
   },
 ];
+
+// Mock data for Portal categories and sub-filters
+export const PORTAL_CATEGORIES = [
+  { id: 'all', name: 'Todas as Categorias', icon: Layers, searchType: 'all' },
+  { id: 'delivery', name: 'Restaurantes & Delivery', icon: Utensils, searchType: 'restaurant' },
+  { id: 'events', name: 'Eventos & Ingressos', icon: Calendar, searchType: 'event' },
+  { id: 'travel', name: 'Viagens & Hotéis', icon: Map, searchType: 'place' },
+  { id: 'services', name: 'Serviços', icon: Scissors, searchType: 'service' },
+  { id: 'shop', name: 'Shopping', icon: ShoppingBag, searchType: 'product' },
+  { id: 'partner', name: 'Parceiros B2B', icon: Briefcase, searchType: 'partner' },
+];
+
+export const SUB_FILTERS_DATA: Record<string, { label: string; options: string[] }> = {
+  delivery: {
+    label: 'Tipo de Cozinha',
+    options: ['Todas', 'Brasileira', 'Japonesa', 'Italiana', 'Mexicana', 'Vegetariana', 'Fast Food'],
+  },
+  events: {
+    label: 'Gênero do Evento',
+    options: ['Todos', 'Música', 'Arte', 'Esportes', 'Teatro', 'Workshop', 'Infantil'],
+  },
+  travel: {
+    label: 'Tipo de Hospedagem',
+    options: ['Todas', 'Hotéis', 'Pousadas', 'Resorts', 'Hostels', 'Apartamentos'],
+  },
+  services: {
+    label: 'Área de Serviço',
+    options: ['Todas', 'Beleza', 'Saúde', 'Reparos', 'Consultoria', 'Educação', 'Automotivo'],
+  },
+  shop: {
+    label: 'Departamento',
+    options: ['Todos', 'Eletrônicos', 'Vestuário', 'Livros', 'Casa e Decoração', 'Esportes', 'Beleza'],
+  },
+  partner: {
+    label: 'Tipo de Negócio',
+    options: ['Todos', 'Restaurante', 'Fornecedor de Alimentos', 'Agência de Marketing', 'Logística', 'Tecnologia'],
+  },
+};
+
+// Mock data for Partner User (used in chat and other partner-specific contexts)
+export const PARTNER_USER: User = {
+  id: 'p_u1',
+  name: 'Minha Loja Parceira',
+  handle: '@minhalojaparceira',
+  avatar: 'https://source.unsplash.com/random/100x100?store-logo',
+  followers: 1500,
+  following: 50,
+  isVerified: true,
+  isFollowing: false,
+  friendshipStatus: 'none',
+  accountType: 'partner',
+  bio: 'Oferecendo os melhores produtos e serviços com qualidade e agilidade.',
+  location: 'São Paulo, Brasil',
+  website: 'https://minhalojaparceira.com',
+  businessInfo: {
+    businessName: 'Minha Loja Parceira',
+    businessCategory: 'Restaurante',
+    servicesOffered: ['Delivery', 'Retirada'],
+    productsOffered: ['Ingredientes Frescos', 'Bebidas'],
+    contactEmail: 'contato@minhalojaparceira.com',
+    contactPhone: '+55 11 98765-4321',
+  },
+};
+
+// Mock data for Partner Chats (used in PartnerChat.tsx)
+export const PARTNER_CHATS: Chat[] = [
+  {
+    chatId: 'chat1',
+    customerName: 'Alice Silva',
+    customerAvatar: 'https://randomuser.me/api/portraits/women/2.jpg',
+    lastMessage: 'Olá, gostaria de saber sobre o pedido #1234.',
+    timestamp: '10:30',
+    unreadCount: 1,
+    isPinned: true,
+    isMuted: false,
+    customerId: 'u2',
+  },
+  {
+    chatId: 'chat2',
+    customerName: 'Bruno Costa',
+    customerAvatar: 'https://randomuser.me/api/portraits/men/3.jpg',
+    lastMessage: 'Qual o horário de funcionamento hoje?',
+    timestamp: '09:15',
+    unreadCount: 0,
+    isPinned: false,
+    isMuted: false,
+    customerId: 'u3',
+  },
+];
+
+// Mock data for Partner Reports
+export const REPORTS_DATA = {
+  kpiData: {
+    totalRevenue: { value: 12450.75, change: 12, period: 'mês passado' },
+    newCustomers: { value: 150, change: 8, period: 'mês passado' },
+    averageOrderValue: { value: 83.00, change: 5, period: 'mês passado' },
+    conversionRate: { value: 4.2, change: 1.5, period: 'mês passado' },
+  },
+  salesOverTime: [
+    { name: 'Jan', sales: 4000 },
+    { name: 'Fev', sales: 3000 },
+    { name: 'Mar', sales: 5000 },
+    { name: 'Abr', sales: 4500 },
+    { name: 'Mai', sales: 6000 },
+    { name: 'Jun', sales: 5500 },
+    { name: 'Jul', sales: 7000 },
+  ],
+  topProducts: [
+    { name: 'Pizza Calabresa', sales: 300, fill: '#0088FE' },
+    { name: 'X-Bacon Supremo', sales: 200, fill: '#00C49F' },
+    { name: 'Suco de Laranja', sales: 150, fill: '#FFBB28' },
+    { name: 'Combo Família', sales: 100, fill: '#FF8042' },
+  ],
+  customerDemographics: {
+    byAge: [
+      { name: '18-24', value: 20 },
+      { name: '25-34', value: 40 },
+      { name: '35-44', value: 25 },
+      { name: '45+', value: 15 },
+    ],
+    byGender: [
+      { name: 'Feminino', value: 55, fill: '#8884d8' },
+      { name: 'Masculino', value: 40, fill: '#82ca9d' },
+      { name: 'Outro', value: 5, fill: '#ffc658' },
+    ],
+  },
+  trafficSource: [
+    { name: 'Orgânico', value: 40, fill: '#0088FE' },
+    { name: 'Redes Sociais', value: 30, fill: '#00C49F' },
+    { name: 'Anúncios Pagos', value: 20, fill: '#FFBB28' },
+    { name: 'Direto', value: 10, fill: '#FF8042' },
+  ],
+};
+
+// Mock Other Users (excluding CURRENT_USER)
+export const OTHER_USERS: User[] = USERS.filter(user => user.id !== CURRENT_USER.id);
