@@ -3,12 +3,14 @@ import { useSearchParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { 
     Search as SearchIcon, Filter, ArrowRight, Star, MapPin, 
-    Calendar, ShoppingBag, Scissors, Map 
+    Calendar, ShoppingBag, Scissors, Map, Briefcase, Mail, Phone, Tag, Package
 } from 'lucide-react';
-import { RESTAURANTS, EVENTS, PLACES, SERVICES, PRODUCTS } from '../data/mock';
+import { RESTAURANTS, EVENTS, PLACES, SERVICES, PRODUCTS, OTHER_USERS, PARTNER_USER } from '../data/mock';
+import { useApp } from '../context/AppContext'; // Importar useApp para verificar o tipo de usuário
 
 export default function Search() {
   const [searchParams] = useSearchParams();
+  const { currentUser } = useApp(); // Obter o usuário atual
   const query = searchParams.get('q') || '';
   const type = searchParams.get('type') || 'all';
   const subfilter = searchParams.get('subfilter');
@@ -20,7 +22,11 @@ export default function Search() {
       return items.filter(item => 
         item.name?.toLowerCase().includes(lowerQuery) || 
         item.title?.toLowerCase().includes(lowerQuery) ||
-        item.category?.toLowerCase().includes(lowerQuery)
+        item.category?.toLowerCase().includes(lowerQuery) ||
+        item.businessInfo?.businessName?.toLowerCase().includes(lowerQuery) || // Para parceiros
+        item.businessInfo?.businessCategory?.toLowerCase().includes(lowerQuery) || // Para parceiros
+        item.businessInfo?.servicesOffered?.some((s: string) => s.toLowerCase().includes(lowerQuery)) || // Para parceiros
+        item.businessInfo?.productsOffered?.some((p: string) => p.toLowerCase().includes(lowerQuery)) // Para parceiros
       );
   };
 
@@ -30,13 +36,18 @@ export default function Search() {
   const filteredPlaces = (type === 'all' || type === 'place') ? filterGeneric(PLACES) : [];
   const filteredServices = (type === 'all' || type === 'service') ? filterGeneric(SERVICES) : [];
   const filteredProducts = (type === 'all' || type === 'product') ? filterGeneric(PRODUCTS) : [];
+  
+  // Filtragem de Parceiros (APENAS SE O USUÁRIO ATUAL FOR UM PARCEIRO)
+  const allPartners = [PARTNER_USER, ...OTHER_USERS.filter(u => u.accountType === 'partner')];
+  const filteredPartners = (type === 'partner' && currentUser.accountType === 'partner') ? filterGeneric(allPartners) : [];
 
   const hasResults = 
     filteredRestaurants.length > 0 || 
     filteredEvents.length > 0 || 
     filteredPlaces.length > 0 || 
     filteredServices.length > 0 || 
-    filteredProducts.length > 0;
+    filteredProducts.length > 0 ||
+    filteredPartners.length > 0; // Incluir parceiros na verificação
 
   return (
     <div className="p-6 max-w-5xl mx-auto min-h-screen">
@@ -48,7 +59,7 @@ export default function Search() {
         </h1>
         <div className="flex gap-2 mt-2 text-zinc-400 text-sm">
           {query && <span>Termo: <strong className="text-white">"{query}"</strong></span>}
-          {type !== 'all' && <span>• Categoria: <strong className="text-white capitalize">{type}</strong></span>}
+          {type !== 'all' && <span>• Categoria: <strong className="text-white capitalize">{type === 'partner' ? 'Parceiros' : type}</strong></span>}
           {subfilter && <span>• Filtro: <strong className="text-white">{subfilter}</strong></span>}
         </div>
       </div>
@@ -164,6 +175,39 @@ export default function Search() {
                     <h3 className="font-bold text-lg group-hover:text-primary transition-colors">{item.name}</h3>
                     <p className="text-sm text-zinc-400">{item.store}</p>
                     <p className="font-bold text-white mt-1">R$ {item.price.toFixed(2)}</p>
+                  </div>
+                  <div className="self-center">
+                    <ArrowRight size={20} className="text-zinc-600 group-hover:text-primary" />
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* PARCEIROS (APENAS SE O USUÁRIO ATUAL FOR UM PARCEIRO) */}
+        {currentUser.accountType === 'partner' && filteredPartners.length > 0 && (
+          <section>
+            <h2 className="text-xl font-bold mb-4 text-zinc-200 flex items-center gap-2"><Briefcase size={18} /> Fornecedores Parceiros</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {filteredPartners.map((partner) => (
+                <Link key={partner.id} to={`/profile/${partner.id}`} className="glass p-4 rounded-xl flex gap-4 hover:bg-zinc-800/50 transition-colors group">
+                  <img src={partner.avatar} alt={partner.name} className="w-20 h-20 rounded-full object-cover" />
+                  <div className="flex-1">
+                    <h3 className="font-bold text-lg group-hover:text-primary transition-colors">{partner.name}</h3>
+                    <p className="text-sm text-zinc-400">{partner.businessInfo?.businessCategory}</p>
+                    <div className="flex flex-wrap gap-1 mt-1">
+                        {partner.businessInfo?.productsOffered?.slice(0, 2).map((prod, idx) => (
+                            <span key={idx} className="text-xs bg-zinc-800 px-2 py-0.5 rounded-full text-zinc-500 flex items-center gap-1">
+                                <Package size={10} /> {prod}
+                            </span>
+                        ))}
+                        {partner.businessInfo?.servicesOffered?.slice(0, 2).map((service, idx) => (
+                            <span key={idx} className="text-xs bg-zinc-800 px-2 py-0.5 rounded-full text-zinc-500 flex items-center gap-1">
+                                <Tag size={10} /> {service}
+                            </span>
+                        ))}
+                    </div>
                   </div>
                   <div className="self-center">
                     <ArrowRight size={20} className="text-zinc-600 group-hover:text-primary" />
