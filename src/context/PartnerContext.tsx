@@ -2,7 +2,7 @@ import React, { createContext, useContext, useState, ReactNode, useMemo } from '
 import { useToast } from './ToastContext';
 
 // --- TIPOS ---
-export type ItemType = 'food' | 'product' | 'service' | 'event' | 'accommodation';
+export type ItemType = 'food' | 'product' | 'service' | 'event' | 'accommodation' | 'combo'; // Adicionado 'combo'
 
 export interface MenuItem {
   id: number;
@@ -13,14 +13,33 @@ export interface MenuItem {
   image: string | null;
   active: boolean;
   description?: string;
+  
+  // Campos para Produtos/Comida
   stock?: number;
   colors?: string[];
   sizes?: string[];
-  duration?: string;
-  date?: string;
-  location?: string;
-  capacity?: number;
-  amenities?: string[];
+  ingredients?: string;
+  calories?: number; // em kcal
+  prepTime?: number; // em minutos
+  servingSize?: number; // serve quantas pessoas
+  isVegan?: boolean;
+  isGlutenFree?: boolean;
+  isSpicy?: boolean;
+  isPopular?: boolean;
+
+  // Campos para Combos
+  comboItems?: string[]; // Lista de nomes dos produtos incluídos no combo
+
+  // Campos para Serviços
+  duration?: string; // Ex: '30 min', '1h'
+
+  // Campos para Eventos
+  date?: string; // Ex: 'DD/MM/AAAA'
+  location?: string; // Endereço ou nome do local
+
+  // Campos para Acomodações
+  capacity?: number; // Número de pessoas
+  amenities?: string[]; // Ex: ['Wi-Fi', 'Piscina']
 }
 
 export interface PartnerOrder {
@@ -121,10 +140,11 @@ const PartnerContext = createContext<PartnerContextType | undefined>(undefined);
 
 // --- DADOS MOCKADOS ---
 const INITIAL_MENU: MenuItem[] = [
-  { id: 1, type: 'food', name: 'Pizza Calabresa', price: 45.90, category: 'Pizzas', image: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=200', active: true, description: 'Molho de tomate, mussarela, calabresa fatiada e cebola.', stock: 100 },
+  { id: 1, type: 'food', name: 'Pizza Calabresa', price: 45.90, category: 'Pizzas', image: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=200', active: true, description: 'Molho de tomate, mussarela, calabresa fatiada e cebola.', stock: 100, prepTime: 25, servingSize: 2, isSpicy: true },
   { id: 2, type: 'product', name: 'Tênis Running Pro', price: 299.90, category: 'Esportes', image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=200', active: true, description: 'Ideal para corridas de longa distância.', stock: 15, colors: ['#000000', '#FFFFFF', '#FF0000'], sizes: ['39', '40', '41', '42'] },
   { id: 3, type: 'service', name: 'Corte de Cabelo', price: 50.00, category: 'Barbearia', image: 'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=200', active: true, description: 'Corte moderno com acabamento na navalha.', duration: '45 min' },
   { id: 4, type: 'event', name: 'Workshop de React', price: 150.00, category: 'Educação', image: 'https://images.unsplash.com/photo-1540575467063-178a509324fc?w=200', active: true, description: 'Aprenda hooks e context API.', date: '20/12/2024', location: 'Auditório Principal' },
+  { id: 5, type: 'combo', name: 'Combo Família', price: 120.00, category: 'Pizzas', image: 'https://images.unsplash.com/photo-1544025162-d76694265947?w=200', active: true, description: '2 Pizzas grandes + Refri 2L', comboItems: ['Pizza Calabresa', 'Pizza Margherita', 'Coca-Cola 2L'], isPopular: true },
 ];
 
 const INITIAL_ORDERS: PartnerOrder[] = [
