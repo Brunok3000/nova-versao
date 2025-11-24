@@ -1,5 +1,5 @@
 import { Post, Restaurant, Event, Place, Service, Product, User, Testimonial, PartnerChat, ChatMessage } from '../types';
-import { Utensils, CalendarClock, Calendar, Map, ShoppingBag } from 'lucide-react';
+import { Utensils, CalendarClock, Calendar, Map, ShoppingBag, Briefcase } from 'lucide-react'; // Importar Briefcase
 
 export const CURRENT_USER: User = {
   id: 'u1',
@@ -61,25 +61,52 @@ export const OTHER_USERS: User[] = [
     isFollowing: true,
     friendshipStatus: 'friends',
     accountType: 'user'
+  },
+  { // Novo usuário parceiro mockado para busca
+    id: 'p2',
+    name: 'Fornecedor de Queijos Premium',
+    handle: '@queijospremium',
+    avatar: 'https://images.unsplash.com/photo-1586716402203-7921974737c8?auto=format&fit=crop&w=150&q=80',
+    followers: 150,
+    following: 5,
+    isVerified: true,
+    bio: 'Distribuidor de queijos finos para restaurantes e pizzarias. Qualidade e sabor garantidos.',
+    location: 'São Paulo, BR',
+    website: 'queijospremium.dev',
+    accountType: 'partner',
+    businessInfo: {
+      businessName: 'Queijos Premium Ltda.',
+      businessCategory: 'Fornecedor',
+      servicesOffered: ['Entrega B2B', 'Consultoria de Produtos'],
+      productsOffered: ['Mussarela Especial', 'Queijo Brie', 'Parmesão Artesanal'],
+      contactEmail: 'vendas@queijospremium.dev',
+      contactPhone: '(11) 91234-5678'
+    }
   }
 ];
 
 export const PARTNER_CHATS: PartnerChat[] = [
   {
-    id: 'chat1',
-    user: OTHER_USERS[0],
+    chatId: 'chat1',
+    customerName: OTHER_USERS[0].name,
+    customerAvatar: OTHER_USERS[0].avatar,
     lastMessage: 'Olá! Tenho uma dúvida sobre meu pedido #1234. Ele já saiu para entrega?',
     timestamp: '10:45',
     unreadCount: 2,
-    orderId: '#1234'
+    isPinned: false,
+    isMuted: false,
+    customerId: OTHER_USERS[0].id,
   },
   {
-    id: 'chat2',
-    user: OTHER_USERS[1],
+    chatId: 'chat2',
+    customerName: OTHER_USERS[1].name,
+    customerAvatar: OTHER_USERS[1].avatar,
     lastMessage: 'Vocês teriam a opção de pizza com borda recheada?',
     timestamp: 'Ontem',
     unreadCount: 0,
-    orderId: '#1229'
+    isPinned: false,
+    isMuted: false,
+    customerId: OTHER_USERS[1].id,
   },
 ];
 
@@ -393,6 +420,7 @@ export const PORTAL_CATEGORIES = [
   { id: 'events', name: 'Eventos', icon: Calendar, searchType: 'event' },
   { id: 'travel', name: 'Viagens', icon: Map, searchType: 'place' },
   { id: 'shop', name: 'Shopping', icon: ShoppingBag, searchType: 'product' },
+  { id: 'partners', name: 'Parceiros', icon: Briefcase, searchType: 'partner' }, // Nova categoria
 ];
 
 export const SUB_FILTERS_DATA: Record<string, { label: string; options: string[] }> = {
@@ -415,6 +443,10 @@ export const SUB_FILTERS_DATA: Record<string, { label: string; options: string[]
   shop: {
     label: 'Departamento',
     options: ['Eletrônicos', 'Roupas', 'Beleza', 'Casa', 'Esportes']
+  },
+  partners: { // Novos sub-filtros para parceiros
+    label: 'Tipo de Negócio',
+    options: ['Restaurante', 'Fornecedor', 'Serviços B2B', 'Distribuidor', 'Agência de Eventos']
   }
 };
 
