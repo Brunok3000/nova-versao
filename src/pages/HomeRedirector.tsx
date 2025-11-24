@@ -10,7 +10,7 @@ export default function HomeRedirector() {
   useEffect(() => {
     if (!isLoading) {
       if (currentUser.accountType === 'partner') {
-        navigate('/partner/dashboard', { replace: true });
+        navigate('/partner/portal', { replace: true }); // Redireciona para /partner/portal
       } else {
         navigate('/portal', { replace: true });
       }

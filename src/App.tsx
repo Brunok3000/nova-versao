@@ -15,7 +15,7 @@ import EventsHome from './pages/events/EventsHome';
 import EventDetails from './pages/events/EventDetails';
 import TravelHome from './pages/travel/TravelHome';
 import TravelDetails from './pages/travel/TravelDetails';
-import ServicesHome from './pages/services/ServicesHome';
+import ServicesHome from './pages/services/ServiceDetails';
 import ServiceDetails from './pages/services/ServiceDetails';
 import ShopHome from './pages/shop/ShopHome';
 import ProductDetails from './pages/shop/ProductDetails';
@@ -27,7 +27,7 @@ import Profile from './pages/Profile';
 import Settings from './pages/Settings';
 
 // Partner Pages
-import PartnerDashboard from './pages/partner/PartnerDashboard';
+import PartnerPortal from './pages/partner/PartnerPortal'; // Atualizado para PartnerPortal
 import PartnerMenu from './pages/partner/PartnerMenu';
 import PartnerOrders from './pages/partner/PartnerOrders';
 import PartnerReviews from './pages/partner/PartnerReviews';
@@ -40,6 +40,7 @@ import PartnerProfile from './pages/partner/PartnerProfile';
 import PartnerChat from './pages/partner/PartnerChat';
 import PartnerSocialFeed from './pages/partner/PartnerSocialFeed'; 
 import HomeRedirector from './pages/HomeRedirector';
+import Search from './pages/Search'; // Importar Search
 
 function App() {
   return (
@@ -76,11 +77,12 @@ function App() {
           <Route path="notifications" element={<Notifications />} />
           <Route path="profile" element={<Profile />} />
           <Route path="settings" element={<Settings />} /> {/* Configurações do cliente */}
+          <Route path="search" element={<Search />} /> {/* Rota de busca universal */}
         </Route>
 
         {/* Rotas Principais da Aplicação para PARCEIROS (com PartnerAppShell) */}
         <Route path="/partner" element={<PartnerAppShell />}>
-          <Route path="dashboard" element={<PartnerDashboard />} />
+          <Route path="portal" element={<PartnerPortal />} /> {/* Atualizado para PartnerPortal */}
           <Route path="menu" element={<PartnerMenu />} />
           <Route path="orders" element={<PartnerOrders />} />
           <Route path="reviews" element={<PartnerReviews />} />
@@ -93,6 +95,7 @@ function App() {
           <Route path="chat" element={<PartnerChat />} />
           <Route path="social-feed" element={<PartnerSocialFeed />} />
           <Route path="settings" element={<Settings />} /> {/* Configurações do parceiro (pode ser um componente diferente no futuro) */}
+          <Route path="search" element={<Search />} /> {/* Rota de busca universal para parceiros */}
         </Route>
 
         {/* Catch-all para rotas não encontradas */}

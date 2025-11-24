@@ -6,7 +6,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 const NAV_LINKS = {
   main: [
-    { to: '/partner/dashboard', label: 'Dashboard', icon: Home },
+    { to: '/partner/portal', label: 'Portal Parceiro', icon: Home }, // Atualizado para Portal Parceiro
     { to: '/partner/orders', label: 'Pedidos', icon: ShoppingCart },
     { to: '/partner/chat', label: 'Mensagens', icon: MessageSquare, badge: 3 },
   ],
