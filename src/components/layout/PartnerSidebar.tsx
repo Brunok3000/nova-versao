@@ -6,10 +6,11 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 const NAV_LINKS = {
   main: [
-    { to: '/partner/social-feed', label: 'Social', icon: Briefcase }, // Link para o feed social do parceiro
+    { to: '/partner/portal', label: 'Portal', icon: Home }, // Novo botão para o Portal do Parceiro
+    { to: '/partner/social-feed', label: 'Social', icon: Briefcase },
   ],
   settings: [
-    { to: '/partner/settings', label: 'Configurações', icon: Settings }, // CORRIGIDO: Aponta para /partner/settings
+    { to: '/partner/settings', label: 'Configurações', icon: Settings },
   ]
 };
 
