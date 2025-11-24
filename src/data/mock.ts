@@ -483,7 +483,7 @@ export const CHAT_MESSAGES: Message[] = [
 ];
 
 // Mock Testimonials
-export const TESTIMONIALS: Testimonial[] = [
+export const MY_TESTIMONIALS: Testimonial[] = [
   {
     id: 'test1',
     author: USERS[1],
