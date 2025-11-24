@@ -11,8 +11,10 @@ export default function Profile() {
   const { currentUser } = useApp();
   const [activeTab, setActiveTab] = useState('Posts');
 
-  const pendingTestimonials = testimonials.filter(t => t.status === 'pending');
-  const approvedTestimonials = testimonials.filter(t => t.status === 'approved');
+  // Filter testimonials *for* the current user
+  const myTestimonials = testimonials.filter(t => t.toUserId === currentUser.id);
+  const pendingTestimonials = myTestimonials.filter(t => t.status === 'pending');
+  const approvedTestimonials = myTestimonials.filter(t => t.status === 'approved');
   
   // Filtrar posts do usuário atual
   const myPosts = posts.filter(p => p.user.id === currentUser.id);
@@ -63,7 +65,7 @@ export default function Profile() {
 
       <div className="mt-12 border-t border-border">
         <div className="flex gap-8 mt-[-1px] overflow-x-auto hide-scrollbar">
-          {['Posts', 'Depoimentos', 'Aprovações', 'Salvos'].map((tab, i) => (
+          {['Posts', 'Depoimentos', 'Aprovações'].map((tab, i) => ( // Keep 'Aprovações' for own profile to manage
             <button 
               key={tab}
               onClick={() => setActiveTab(tab)}

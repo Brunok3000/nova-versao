@@ -5,7 +5,7 @@ import { useSocial } from '../../context/SocialContext';
 import { cn } from '../../lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
 import PostCard from '../../components/social/PostCard';
-import { CURRENT_USER } from '../../data/mock';
+import { CURRENT_USER, MY_TESTIMONIALS } from '../../data/mock'; // Import MY_TESTIMONIALS
 
 export default function PublicProfile() {
   const { id } = useParams();
@@ -30,12 +30,15 @@ export default function PublicProfile() {
     );
   }
 
-  // Filtrar posts deste usuário específico
+  // Filter posts from this specific user
   const userPosts = posts.filter(p => p.user.id === user.id);
+  // Filter testimonials *for* this specific user (only approved ones for public view)
+  const userApprovedTestimonials = MY_TESTIMONIALS.filter(t => t.toUserId === user.id && t.status === 'approved');
+
 
   const handleSendTestimonial = () => {
     if (testimonialText.trim()) {
-        addTestimonial(testimonialText, user.id);
+        addTestimonial(testimonialText, user.id); // toUserId is user.id
         setTestimonialText('');
         setIsWritingTestimonial(false);
     }
@@ -176,19 +179,13 @@ export default function PublicProfile() {
 
       <div className="mt-12 border-t border-border">
         <div className="flex gap-8 mt-[-1px] overflow-x-auto hide-scrollbar">
-          {['Posts', 'Depoimentos'].map((tab, i) => (
+          {['Posts', 'Depoimentos'].map((tab, i) => ( // Removed 'Aprovações'
             <button 
               key={tab}
               onClick={() => setActiveTab(tab)}
               className={`py-4 text-sm font-medium border-t-2 transition-colors whitespace-nowrap ${activeTab === tab ? 'border-primary text-white' : 'border-transparent text-zinc-500 hover:text-zinc-300'}`}
             >
               {tab}
-              {tab === 'Aprovações' && !isOwnProfile && (
-                <span className="ml-2 bg-red-500 text-white text-[10px] px-1.5 py-0.5 rounded-full">
-                    {/* Mock count for pending testimonials */}
-                    {user.id === CURRENT_USER.id ? testimonials.filter(t => t.status === 'pending').length : 0}
-                </span>
-              )}
             </button>
           ))}
         </div>
@@ -201,76 +198,28 @@ export default function PublicProfile() {
                         <PostCard key={post.id} post={post} />
                     ))
                 ) : (
-                    <div className="text-center text-zinc-500 py-10">Você ainda não publicou nada.</div>
+                    <div className="text-center text-zinc-500 py-10">Este usuário ainda não publicou nada.</div>
                 )}
              </div>
           )}
 
           {activeTab === 'Depoimentos' && (
              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {/* Mock approved testimonials for this user */}
-                {user.id === CURRENT_USER.id ? (
-                    testimonials.filter(t => t.status === 'approved').length > 0 ? (
-                        testimonials.filter(t => t.status === 'approved').map(t => (
-                            <div key={t.id} className="bg-zinc-900/30 border border-zinc-800 p-5 rounded-xl">
-                                <p className="text-zinc-200 italic mb-4">"{t.content}"</p>
-                                <div className="flex items-center gap-3">
-                                    <img src={t.author.avatar} className="w-8 h-8 rounded-full object-cover" />
-                                    <div>
-                                        <p className="text-sm font-bold">{t.author.name}</p>
-                                        <p className="text-xs text-zinc-500">{t.timestamp}</p>
-                                    </div>
-                                </div>
-                            </div>
-                        ))
-                    ) : (
-                        <div className="col-span-2 text-center text-zinc-500">Nenhum depoimento aprovado ainda.</div>
-                    )
-                ) : (
-                    <div className="col-span-2 text-center text-zinc-500">Nenhum depoimento disponível para este usuário.</div>
-                )}
-             </div>
-          )}
-
-          {/* Aba de Aprovações (APENAS PARA O PRÓPRIO PERFIL) */}
-          {isOwnProfile && activeTab === 'Aprovações' && (
-             <div className="space-y-4">
-                <h3 className="font-bold text-lg flex items-center gap-2">
-                    <MessageSquare className="text-primary" size={20} /> Pendentes de Aprovação
-                </h3>
-                {testimonials.filter(t => t.status === 'pending').length > 0 ? (
-                    testimonials.filter(t => t.status === 'pending').map(t => (
-                        <motion.div 
-                            key={t.id}
-                            layout
-                            initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-                            className="bg-zinc-900 border border-zinc-800 p-5 rounded-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4"
-                        >
-                            <div className="flex gap-4">
-                                <img src={t.author.avatar} className="w-10 h-10 rounded-full object-cover" />
+                {userApprovedTestimonials.length > 0 ? (
+                    userApprovedTestimonials.map(t => (
+                        <div key={t.id} className="bg-zinc-900/30 border border-zinc-800 p-5 rounded-xl">
+                            <p className="text-zinc-200 italic mb-4">"{t.content}"</p>
+                            <div className="flex items-center gap-3">
+                                <img src={t.author.avatar} className="w-8 h-8 rounded-full object-cover" />
                                 <div>
-                                    <p className="text-sm text-zinc-400 mb-1">De <strong className="text-white">{t.author.name}</strong>:</p>
-                                    <p className="text-zinc-200 italic">"{t.content}"</p>
+                                    <p className="text-sm font-bold">{t.author.name}</p>
+                                    <p className="text-xs text-zinc-500">{t.timestamp}</p>
                                 </div>
                             </div>
-                            <div className="flex gap-2 w-full md:w-auto">
-                                <button 
-                                    onClick={() => rejectTestimonial(t.id)}
-                                    className="flex-1 md:flex-none px-4 py-2 rounded-lg border border-zinc-700 text-zinc-400 hover:bg-zinc-800 hover:text-red-400 transition-colors flex items-center justify-center gap-2"
-                                >
-                                    <X size={16} /> Recusar
-                                </button>
-                                <button 
-                                    onClick={() => approveTestimonial(t.id)}
-                                    className="flex-1 md:flex-none px-4 py-2 rounded-lg bg-primary text-white hover:bg-primary/90 transition-colors flex items-center justify-center gap-2"
-                                >
-                                    <Check size={16} /> Aprovar
-                                </button>
-                            </div>
-                        </motion.div>
+                        </div>
                     ))
                 ) : (
-                    <p className="text-zinc-500">Nenhum depoimento pendente.</p>
+                    <div className="col-span-2 text-center text-zinc-500">Nenhum depoimento disponível para este usuário.</div>
                 )}
              </div>
           )}

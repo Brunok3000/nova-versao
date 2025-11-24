@@ -26,11 +26,24 @@ export const CURRENT_USER: User = {
   isVerified: true,
   isFollowing: false,
   friendshipStatus: 'none',
-  accountType: 'user', // ALTERADO PARA 'user'
+  accountType: 'partner', // ALTERADO PARA 'partner' para iniciar como parceiro
   bio: 'Entusiasta de tecnologia e inovação. Sempre em busca de novas experiências.',
   location: 'São Paulo, Brasil',
   website: 'https://seusite.com',
-  // Removido businessInfo, pois Bruno é um usuário final
+  businessInfo: { // Adicionar businessInfo para o CURRENT_USER se ele for parceiro
+    businessName: 'Loja do Bruno',
+    businessCategory: 'Restaurante',
+    servicesOffered: ['Delivery', 'Retirada'],
+    productsOffered: ['Ingredientes Frescos', 'Bebidas'],
+    contactEmail: 'contato@lojadobruno.com',
+    contactPhone: '+55 11 98765-4321',
+    bannerUrl: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1950&q=80', // Added
+    gallery: [ // Added
+      'https://images.unsplash.com/photo-1590947132387-155cc02f3212?auto=format&fit=crop&w=800&q=60',
+      'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=800&q=60',
+      'https://images.unsplash.com/photo-1565299585323-21d1d33679c6?auto=format&fit=crop&w=800&q=60',
+    ],
+  },
 };
 
 export const USERS: User[] = [
@@ -481,21 +494,24 @@ export const CHAT_MESSAGES: Message[] = [
 export const MY_TESTIMONIALS: Testimonial[] = [
   {
     id: 'test1',
-    author: USERS[1],
+    author: USERS[1], // Alice
+    toUserId: CURRENT_USER.id, // Testimonial for Bruno (CURRENT_USER)
     content: 'O serviço foi excelente e superou minhas expectativas! Recomendo a todos.',
     status: 'approved',
     timestamp: '2023-10-01T10:00:00Z',
   },
   {
     id: 'test2',
-    author: USERS[2],
+    author: USERS[2], // Carlos
+    toUserId: CURRENT_USER.id, // Testimonial for Bruno (CURRENT_USER)
     content: 'Tive um pequeno problema com a entrega, mas foi rapidamente resolvido. Bom atendimento.',
     status: 'pending',
     timestamp: '2023-10-05T14:00:00Z',
   },
   {
     id: 'test3',
-    author: USERS[4],
+    author: USERS[4], // Daniel
+    toUserId: USERS[1].id, // Testimonial for Alice
     content: 'Produto de alta qualidade e chegou antes do prazo. Muito satisfeito!',
     status: 'approved',
     timestamp: '2023-10-10T11:30:00Z',
@@ -562,6 +578,12 @@ export const PARTNER_USER: User = {
     productsOffered: ['Ingredientes Frescos', 'Bebidas'],
     contactEmail: 'contato@lojadobruno.com', // EMAIL ATUALIZADO
     contactPhone: '+55 11 98765-4321',
+    bannerUrl: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1950&q=80', // Added
+    gallery: [ // Added
+      'https://images.unsplash.com/photo-1590947132387-155cc02f3212?auto=format&fit=crop&w=800&q=60',
+      'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=800&q=60',
+      'https://images.unsplash.com/photo-1565299585323-21d1d33679c6?auto=format&fit=crop&w=800&q=60',
+    ],
   },
 };
 

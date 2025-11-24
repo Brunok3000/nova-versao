@@ -5,6 +5,8 @@ export interface BusinessInfo {
   productsOffered?: string[]; // Ex: ['Queijos Artesanais', 'Bebidas Premium']
   contactEmail?: string;
   contactPhone?: string;
+  bannerUrl?: string; // NEW
+  gallery?: string[]; // NEW
 }
 
 export interface User {
@@ -52,6 +54,7 @@ export interface Post {
 export interface Testimonial {
   id: string;
   author: User;
+  toUserId: string; // NEW: User ID for whom the testimonial is written
   content: string;
   status: 'pending' | 'approved';
   timestamp: string;

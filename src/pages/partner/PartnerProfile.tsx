@@ -3,46 +3,48 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Upload, Image, Trash2, Camera } from 'lucide-react';
+import { Upload, Image, Trash2, Camera, Star, MessageSquare } from 'lucide-react'; // Import Star and MessageSquare
+import { useApp } from '@/context/AppContext'; // Import useApp
+import { usePartner } from '@/context/PartnerContext'; // Import usePartner
+import { formatCurrency } from '@/lib/utils'; // Import formatCurrency
 
-// Mock data - Em um app real, isso viria do seu backend ou context
-const initialProfileData = {
-  bannerUrl: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1950&q=80',
-  gallery: [
+const PartnerProfile = () => {
+  const { currentUser } = useApp(); // Get current user (which is the partner in this context)
+  const { reviews } = usePartner(); // Get reviews from PartnerContext
+
+  const [banner, setBanner] = useState<string | null>(currentUser.businessInfo?.bannerUrl || 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1950&q=80');
+  const [gallery, setGallery] = useState<string[]>(currentUser.businessInfo?.gallery || [
     'https://images.unsplash.com/photo-1590947132387-155cc02f3212?auto=format&fit=crop&w=800&q=60',
     'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=800&q=60',
     'https://images.unsplash.com/photo-1565299585323-21d1d33679c6?auto=format&fit=crop&w=800&q=60',
-  ],
-};
-
-const PartnerProfile = () => {
-  const [banner, setBanner] = useState<string | null>(initialProfileData.bannerUrl);
-  const [gallery, setGallery] = useState<string[]>(initialProfileData.gallery);
+  ]);
+  const [activeTab, setActiveTab] = useState('Avaliações'); // Default to Avaliações
 
   const handleBannerUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
       const file = e.target.files[0];
-      // Simula o upload e obtém a URL
       setBanner(URL.createObjectURL(file));
+      // In a real app, you'd upload this to storage and update currentUser.businessInfo
     }
   };
 
   const handleGalleryUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
       const file = e.target.files[0];
-      // Simula o upload e adiciona à galeria
       setGallery(prev => [...prev, URL.createObjectURL(file)]);
+      // In a real app, you'd upload this to storage and update currentUser.businessInfo
     }
   };
 
   const handleRemoveFromGallery = (urlToRemove: string) => {
     setGallery(prev => prev.filter(url => url !== urlToRemove));
+    // In a real app, you'd update currentUser.businessInfo
   };
 
   return (
     <div className="flex-1 space-y-6 p-4 md:p-8 pt-6 bg-background">
       <div className="flex items-center justify-between space-y-2">
-        <h2 className="text-3xl font-bold tracking-tight text-white">Personalização do Perfil</h2>
+        <h2 className="text-3xl font-bold tracking-tight text-white">Perfil da Loja</h2>
       </div>
 
       {/* Card do Banner */}
@@ -95,6 +97,56 @@ const PartnerProfile = () => {
           </div>
         </CardContent>
       </Card>
+      
+      {/* Tabs for Avaliações */}
+      <div className="mt-12 border-t border-border">
+        <div className="flex gap-8 mt-[-1px] overflow-x-auto hide-scrollbar">
+          {['Avaliações'].map((tab) => ( // Only Avaliações tab for partner profile
+            <button 
+              key={tab}
+              onClick={() => setActiveTab(tab)}
+              className={`py-4 text-sm font-medium border-t-2 transition-colors whitespace-nowrap ${activeTab === tab ? 'border-primary text-white' : 'border-transparent text-zinc-500 hover:text-zinc-300'}`}
+            >
+              {tab}
+            </button>
+          ))}
+        </div>
+        
+        <div className="py-8">
+          {activeTab === 'Avaliações' && (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {reviews.length > 0 ? (
+                reviews.map(review => (
+                  <div key={review.id} className="bg-zinc-900/30 border border-zinc-800 p-5 rounded-xl">
+                    <div className="flex items-center gap-2 mb-2">
+                      <span className="font-bold text-zinc-200">{review.customerName}</span>
+                      <div className="flex items-center text-yellow-500">
+                        {[...Array(5)].map((_, i) => (
+                          <Star key={i} size={16} fill={i < review.rating ? 'currentColor' : 'none'} strokeWidth={1.5} />
+                        ))}
+                      </div>
+                      <span className="text-xs text-zinc-500">({review.rating}/5)</span>
+                    </div>
+                    <p className="text-zinc-300 text-sm">{review.comment}</p>
+                    <p className="text-xs text-zinc-500 mt-2">{review.date}</p>
+                    {review.reply && (
+                      <div className="bg-zinc-800/50 border border-zinc-700 rounded-lg p-3 mt-3 flex items-start gap-2">
+                        <MessageSquare size={16} className="text-primary mt-1" />
+                        <div>
+                          <p className="font-bold text-primary text-sm">Sua Resposta:</p>
+                          <p className="text-zinc-300 text-sm">{review.reply}</p>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                ))
+              ) : (
+                <div className="col-span-2 text-center text-zinc-500">Nenhuma avaliação ainda.</div>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
       
       <div className="flex justify-end pt-4">
         <Button size="lg">Salvar Alterações</Button>
