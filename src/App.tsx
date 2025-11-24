@@ -1,6 +1,7 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import AppShell from './components/layout/AppShell';
+import PartnerAppShell from './components/layout/PartnerAppShell'; // Importando o novo PartnerAppShell
 import Portal from './pages/Portal';
 import Login from './pages/auth/Login';
 import Register from './pages/auth/Register';
@@ -38,7 +39,7 @@ import SmartPricing from './pages/partner/SmartPricing';
 import PartnerProfile from './pages/partner/PartnerProfile';
 import PartnerChat from './pages/partner/PartnerChat';
 import PartnerSocialFeed from './pages/partner/PartnerSocialFeed'; 
-import HomeRedirector from './pages/HomeRedirector'; // Importando o novo componente
+import HomeRedirector from './pages/HomeRedirector';
 
 function App() {
   return (
@@ -49,9 +50,11 @@ function App() {
         <Route path="/register" element={<Register />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
 
-        {/* Rotas Principais da Aplicação (com AppShell) */}
+        {/* Rota Raiz com Redirecionador */}
+        <Route path="/" element={<HomeRedirector />} />
+
+        {/* Rotas Principais da Aplicação para CLIENTES (com AppShell) */}
         <Route path="/" element={<AppShell />}>
-          <Route index element={<HomeRedirector />} /> {/* Redirecionador para a home correta */}
           <Route path="portal" element={<Portal />} /> {/* Rota explícita para o Portal do cliente */}
 
           {/* Módulos do Cliente */}
@@ -72,21 +75,24 @@ function App() {
           <Route path="favorites" element={<Favorites />} />
           <Route path="notifications" element={<Notifications />} />
           <Route path="profile" element={<Profile />} />
-          <Route path="settings" element={<Settings />} />
+          <Route path="settings" element={<Settings />} /> {/* Configurações do cliente */}
+        </Route>
 
-          {/* Módulos do Parceiro (integrados ao AppShell) */}
-          <Route path="partner/dashboard" element={<PartnerDashboard />} />
-          <Route path="partner/menu" element={<PartnerMenu />} />
-          <Route path="partner/orders" element={<PartnerOrders />} />
-          <Route path="partner/reviews" element={<PartnerReviews />} />
-          <Route path="partner/finance" element={<PartnerFinance />} />
-          <Route path="partner/marketing" element={<PartnerMarketing />} />
-          <Route path="partner/schedule" element={<PartnerAvailability />} />
-          <Route path="partner/reports" element={<PartnerReports />} />
-          <Route path="partner/pricing" element={<SmartPricing />} />
-          <Route path="partner/profile" element={<PartnerProfile />} />
-          <Route path="partner/chat" element={<PartnerChat />} />
-          <Route path="partner/social-feed" element={<PartnerSocialFeed />} />
+        {/* Rotas Principais da Aplicação para PARCEIROS (com PartnerAppShell) */}
+        <Route path="/partner" element={<PartnerAppShell />}>
+          <Route path="dashboard" element={<PartnerDashboard />} />
+          <Route path="menu" element={<PartnerMenu />} />
+          <Route path="orders" element={<PartnerOrders />} />
+          <Route path="reviews" element={<PartnerReviews />} />
+          <Route path="finance" element={<PartnerFinance />} />
+          <Route path="marketing" element={<PartnerMarketing />} />
+          <Route path="schedule" element={<PartnerAvailability />} />
+          <Route path="reports" element={<PartnerReports />} />
+          <Route path="pricing" element={<SmartPricing />} />
+          <Route path="profile" element={<PartnerProfile />} />
+          <Route path="chat" element={<PartnerChat />} />
+          <Route path="social-feed" element={<PartnerSocialFeed />} />
+          <Route path="settings" element={<Settings />} /> {/* Configurações do parceiro (pode ser um componente diferente no futuro) */}
         </Route>
 
         {/* Catch-all para rotas não encontradas */}
