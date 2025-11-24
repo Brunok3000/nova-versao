@@ -9,7 +9,7 @@ const NAV_LINKS = {
     { to: '/partner/social-feed', label: 'Social', icon: Briefcase }, // Link para o feed social do parceiro
   ],
   settings: [
-    { to: '/settings', label: 'Configurações', icon: Settings },
+    { to: '/partner/settings', label: 'Configurações', icon: Settings }, // CORRIGIDO: Aponta para /partner/settings
   ]
 };
 
@@ -70,7 +70,7 @@ const PartnerSidebar = () => {
           <div className="flex flex-col gap-1">
             {NAV_LINKS.settings.map(link => <NavItem key={link.to} {...link} />)}
           </div>
-        </div>
+        </div >
       </nav>
       
       {/* Logout */}
