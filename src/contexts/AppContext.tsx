@@ -2,13 +2,14 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 import { User } from '../types';
 import { useDatabase } from './DatabaseContext';
 import { DEFAULT_USER } from '../data/defaultUser';
+import { useToast } from './ToastContext'; // NOVO: Importar useToast
 
 interface AppContextType {
     currentUser: User;
     isLoading: boolean;
     switchAccount: (user: User) => void;
     updateUserProfile: (updates: Partial<User>) => void;
-    logout: () => void; // NOVO: Função de logout
+    logout: () => void;
     theme: 'light' | 'dark';
     toggleTheme: () => void;
 }
@@ -21,6 +22,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     const [isLoading, setIsLoading] = useState(true);
     const [theme, setTheme] = useState<'light' | 'dark'>('dark');
     const { isReady, getUser, saveUser } = useDatabase();
+    const { addToast } = useToast(); // NOVO: Obter addToast do ToastContext
 
     // Efeito para carregar o usuário logado do localStorage ao iniciar
     useEffect(() => {
