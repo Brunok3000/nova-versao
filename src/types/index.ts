@@ -13,6 +13,7 @@ export interface User {
   id: string;
   name: string;
   handle: string;
+  email: string; // Made required
   avatar: string;
   followers: number;
   following: number;

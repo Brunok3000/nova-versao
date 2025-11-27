@@ -59,6 +59,7 @@ function createTables() {
       id TEXT PRIMARY KEY,
       name TEXT NOT NULL,
       handle TEXT NOT NULL,
+      email TEXT NOT NULL UNIQUE, -- NOVO: Campo de email
       avatar TEXT,
       followers INTEGER DEFAULT 0,
       following INTEGER DEFAULT 0,
@@ -141,12 +142,12 @@ export function saveUser(user: User) {
     if (exists.length > 0) {
       // Atualizar
       db.run(
-        `UPDATE users SET name = ?, handle = ?, avatar = ?, followers = ?, following = ?, 
+        `UPDATE users SET name = ?, handle = ?, email = ?, avatar = ?, followers = ?, following = ?, 
          isVerified = ?, isFollowing = ?, friendshipStatus = ?, accountType = ?, 
          bio = ?, location = ?, website = ?, updated_at = CURRENT_TIMESTAMP 
          WHERE id = ?`,
         [
-          user.name, user.handle, user.avatar, user.followers, user.following,
+          user.name, user.handle, user.email, user.avatar, user.followers, user.following,
           user.isVerified ? 1 : 0, user.isFollowing ? 1 : 0, user.friendshipStatus,
           user.accountType, user.bio, user.location, user.website, user.id
         ]
@@ -154,11 +155,11 @@ export function saveUser(user: User) {
     } else {
       // Inserir
       db.run(
-        `INSERT INTO users (id, name, handle, avatar, followers, following, isVerified, 
+        `INSERT INTO users (id, name, handle, email, avatar, followers, following, isVerified, 
          isFollowing, friendshipStatus, accountType, bio, location, website)
          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         [
-          user.id, user.name, user.handle, user.avatar, user.followers, user.following,
+          user.id, user.name, user.handle, user.email, user.avatar, user.followers, user.following,
           user.isVerified ? 1 : 0, user.isFollowing ? 1 : 0, user.friendshipStatus,
           user.accountType, user.bio, user.location, user.website
         ]
@@ -276,16 +277,17 @@ export function getUser(userId: string): User | null {
       id: String(row[0]),
       name: String(row[1]),
       handle: String(row[2]),
-      avatar: String(row[3]),
-      followers: Number(row[4]),
-      following: Number(row[5]),
-      isVerified: Boolean(row[6]),
-      isFollowing: Boolean(row[7]),
-      friendshipStatus: String(row[8]) as any,
-      accountType: String(row[9]) as any,
-      bio: String(row[10]) || undefined,
-      location: String(row[11]) || undefined,
-      website: String(row[12]) || undefined,
+      email: String(row[3]), // NOVO: Recuperar email
+      avatar: String(row[4]),
+      followers: Number(row[5]),
+      following: Number(row[6]),
+      isVerified: Boolean(row[7]),
+      isFollowing: Boolean(row[8]),
+      friendshipStatus: String(row[9]) as any,
+      accountType: String(row[10]) as any,
+      bio: String(row[11]) || undefined,
+      location: String(row[12]) || undefined,
+      website: String(row[13]) || undefined,
       businessInfo: businessInfo || undefined,
     };
   } catch (error) {
@@ -388,7 +390,7 @@ export function deleteUser(userId: string) {
 
     saveDatabase();
     return true;
-  } catch (error) {
+  } catch (error) => {
     console.error('❌ Erro ao deletar usuário:', error);
     return false;
   }
