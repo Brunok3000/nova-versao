@@ -1,4 +1,3 @@
-
 import { Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import AppShell from './components/layout/AppShell';
@@ -7,16 +6,15 @@ import SmartShell from './components/layout/SmartShell';
 import Loading from './features/shared/Loading';
 
 // Contexts
-// Contexts
-import { CartProvider } from './contexts/CartContext';
-import { ToastProvider } from './contexts/ToastContext';
-import { PartnerProvider } from './contexts/PartnerContext';
-import { ReviewsProvider } from './contexts/ReviewsContext';
 import { DatabaseProvider } from './contexts/DatabaseContext';
-import { AppProvider } from './contexts/AppContext';
-import { NotificationProvider } from './contexts/NotificationContext';
+import { ToastProvider } from './contexts/ToastContext'; // Moved up
+import { NotificationProvider } from './contexts/NotificationContext'; // Moved up
+import { AppProvider } from './contexts/AppContext'; // Moved down, now wrapped by ToastProvider
 import { SocialProvider } from './contexts/SocialContext';
 import { FavoritesProvider } from './contexts/FavoritesContext';
+import { CartProvider } from './contexts/CartContext';
+import { PartnerProvider } from './contexts/PartnerContext';
+import { ReviewsProvider } from './contexts/ReviewsContext';
 import { useRoleGuard } from './lib/supabase/roleGuard';
 
 // Lazy Load Features (User)
@@ -72,9 +70,9 @@ const PartnerRoute = ({ children }: { children: JSX.Element }) => {
 function App() {
   return (
     <DatabaseProvider>
-      <AppProvider>
-        <ToastProvider>
-          <NotificationProvider>
+      <ToastProvider> {/* ToastProvider now wraps AppProvider */}
+        <NotificationProvider>
+          <AppProvider> {/* AppProvider is now inside ToastProvider */}
             <SocialProvider>
               <FavoritesProvider>
                 <CartProvider>
@@ -149,9 +147,9 @@ function App() {
                 </CartProvider>
               </FavoritesProvider>
             </SocialProvider>
-          </NotificationProvider>
-        </ToastProvider>
-      </AppProvider>
+          </AppProvider>
+        </NotificationProvider>
+      </ToastProvider>
     </DatabaseProvider>
   );
 }
