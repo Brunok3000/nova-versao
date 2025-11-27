@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
-import { Comment } from '../../types';
+import { useState } from 'react';
+import { Comment } from '@types';
 import { ThumbsUp, ThumbsDown } from 'lucide-react';
-import { cn } from '../../lib/utils';
-import { useSocial } from '../../context/SocialContext';
+import { cn } from '@lib/utils';
+import { useSocial } from '@contexts/SocialContext';
 import { Link } from 'react-router-dom';
 
 interface CommentItemProps {
@@ -29,7 +29,7 @@ export default function CommentItem({ comment, postId, depth = 0 }: CommentItemP
       <Link to={`/profile/${comment.user.id}`}>
         <img src={comment.user.avatar} alt={comment.user.name} className="w-8 h-8 rounded-full object-cover" />
       </Link>
-      
+
       <div className="flex-1">
         <div className="bg-zinc-900/80 rounded-2xl p-3 border border-zinc-800 inline-block min-w-[200px]">
           <Link to={`/profile/${comment.user.id}`} className="font-bold text-sm hover:underline">
@@ -41,13 +41,13 @@ export default function CommentItem({ comment, postId, depth = 0 }: CommentItemP
         {/* Actions Bar */}
         <div className="flex items-center gap-4 mt-1 ml-2 text-xs text-zinc-500">
           <span>{comment.timestamp}</span>
-          
+
           {/* Botão Like */}
-          <button 
+          <button
             onClick={() => toggleLikeComment(postId, comment.id)}
             className={cn(
-                "flex items-center gap-1 font-bold hover:text-zinc-300 transition-colors", 
-                comment.isLiked && "text-primary hover:text-primary/80"
+              "flex items-center gap-1 font-bold hover:text-zinc-300 transition-colors",
+              comment.isLiked && "text-primary hover:text-primary/80"
             )}
             title="Gostei"
           >
@@ -56,11 +56,11 @@ export default function CommentItem({ comment, postId, depth = 0 }: CommentItemP
           </button>
 
           {/* Botão Dislike */}
-          <button 
+          <button
             onClick={() => toggleDislikeComment(postId, comment.id)}
             className={cn(
-                "flex items-center gap-1 font-bold hover:text-zinc-300 transition-colors", 
-                comment.isDisliked && "text-red-500 hover:text-red-500/80"
+              "flex items-center gap-1 font-bold hover:text-zinc-300 transition-colors",
+              comment.isDisliked && "text-red-500 hover:text-red-500/80"
             )}
             title="Não gostei"
           >
@@ -68,7 +68,7 @@ export default function CommentItem({ comment, postId, depth = 0 }: CommentItemP
             {comment.dislikes > 0 && <span>{comment.dislikes}</span>}
           </button>
 
-          <button 
+          <button
             onClick={() => setIsReplying(!isReplying)}
             className="font-bold hover:underline ml-2"
           >
@@ -79,29 +79,29 @@ export default function CommentItem({ comment, postId, depth = 0 }: CommentItemP
         {/* Reply Input */}
         {isReplying && (
           <div className="mt-2 flex gap-2 items-center">
-             <input 
-                type="text" 
-                value={replyContent}
-                onChange={(e) => setReplyContent(e.target.value)}
-                placeholder={`Respondendo a ${comment.user.name}...`}
-                className="flex-1 bg-zinc-900 border border-zinc-700 rounded-full px-3 py-1.5 text-sm focus:border-primary outline-none"
-                autoFocus
-             />
-             <button 
-                onClick={handleReply}
-                className="text-primary font-bold text-xs hover:underline"
-             >
-                Enviar
-             </button>
+            <input
+              type="text"
+              value={replyContent}
+              onChange={(e) => setReplyContent(e.target.value)}
+              placeholder={`Respondendo a ${comment.user.name}...`}
+              className="flex-1 bg-zinc-900 border border-zinc-700 rounded-full px-3 py-1.5 text-sm focus:border-primary outline-none"
+              autoFocus
+            />
+            <button
+              onClick={handleReply}
+              className="text-primary font-bold text-xs hover:underline"
+            >
+              Enviar
+            </button>
           </div>
         )}
 
         {/* Recursive Replies */}
         {comment.replies.length > 0 && (
           <div className="mt-3 pl-2 border-l-2 border-zinc-800">
-             {comment.replies.map(reply => (
-                <CommentItem key={reply.id} comment={reply} postId={postId} depth={depth + 1} />
-             ))}
+            {comment.replies.map(reply => (
+              <CommentItem key={reply.id} comment={reply} postId={postId} depth={depth + 1} />
+            ))}
           </div>
         )}
       </div>

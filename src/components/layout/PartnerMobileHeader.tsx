@@ -1,9 +1,7 @@
-import React from 'react';
+
 import { Link, useLocation } from 'react-router-dom';
-import { Bell, ShoppingCart, Menu, ArrowLeft } from 'lucide-react';
-import { cn } from '@/lib/utils';
-import { PARTNER_USER } from '@/data/mock';
-import { useNotifications } from '@/context/NotificationContext';
+import { Bell, ShoppingCart, ArrowLeft } from 'lucide-react';
+import { useNotifications } from '@contexts/NotificationContext';
 
 export default function PartnerMobileHeader() {
   const location = useLocation();
@@ -22,8 +20,8 @@ export default function PartnerMobileHeader() {
     if (location.pathname.startsWith('/partner/pricing')) return 'Precificação IA';
     if (location.pathname.startsWith('/partner/profile')) return 'Perfil da Loja';
     if (location.pathname.startsWith('/partner/chat')) return 'Mensagens';
-    if (location.pathname.startsWith('/partner/social-feed')) return 'Feed Social';
-    if (location.pathname.startsWith('/settings')) return 'Configurações';
+    if (location.pathname.startsWith('/social')) return 'Feed Social';
+    if (location.pathname.startsWith('/partner/settings')) return 'Configurações';
     return 'Portal Parceiro';
   };
 
@@ -38,11 +36,11 @@ export default function PartnerMobileHeader() {
       ) : (
         <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-secondary shadow-lg shadow-primary/20" />
       )}
-      
+
       <h1 className="text-lg font-bold text-white truncate flex-1 text-center px-2">
         {getTitle()}
       </h1>
-      
+
       <div className="flex items-center gap-1">
         {/* Notifications */}
         <Link to="/notifications" className="p-2 text-zinc-400 hover:text-white relative">

@@ -1,10 +1,9 @@
 
-import { CHAT_MESSAGES, PARTNER_CHATS, PARTNER_USER } from '@/data/mock';
 import { Message, Chat } from '@/types';
 
 // Simulate a database read
-let messages: Record<string, Message[]> = { ...CHAT_MESSAGES };
-let chats: Chat[] = [...PARTNER_CHATS];
+const messages: Record<string, Message[]> = {};
+const chats: Chat[] = [];
 
 // Simulate API latency
 const LATENCY = 500;
@@ -35,16 +34,16 @@ export const getMessages = (chatId: string): Promise<Message[]> => {
   });
 };
 
-export const sendMessage = (chatId: string, text: string): Promise<Message> => {
+export const sendMessage = (chatId: string, text: string, userId: string): Promise<Message> => {
   return new Promise(resolve => {
     setTimeout(() => {
       const newMsg: Message = {
         id: `msg${Date.now()}`,
         text: text,
         timestamp: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }),
-        senderId: PARTNER_USER.id,
+        senderId: userId,
       };
-      
+
       if (!messages[chatId]) {
         messages[chatId] = [];
       }
@@ -56,7 +55,7 @@ export const sendMessage = (chatId: string, text: string): Promise<Message> => {
         chats[chatIndex].lastMessage = `Você: ${text}`;
         chats[chatIndex].timestamp = newMsg.timestamp;
       }
-      
+
       resolve(newMsg);
     }, LATENCY);
   });

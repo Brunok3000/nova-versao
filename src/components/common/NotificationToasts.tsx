@@ -1,6 +1,6 @@
-import React, { useEffect } from 'react';
+
 import { useNotifications } from '../../context/NotificationContext';
-import { Toast, ToastProvider, ToastViewport, ToastTitle, ToastDescription, ToastClose, ToastAction } from "@/components/ui/toast"; // ShadCN UI Toast
+import { Toast, ToastProvider, ToastViewport, ToastTitle, ToastDescription, ToastClose } from "@/components/ui/toast";
 import { BellRing, CheckCircle, XCircle, AlertTriangle, Info } from 'lucide-react';
 
 const ICONS = {
@@ -19,7 +19,7 @@ export function NotificationToasts() {
         <Toast key={id} duration={5000} onOpenChange={() => removeNotification(id)} className="bg-zinc-900 border-zinc-800 text-white">
           <div className="flex items-start gap-3">
             <div className="w-6 h-6 mt-1">
-                {ICONS[type] || <BellRing />}
+              {ICONS[type] || <BellRing />}
             </div>
             <div className="grid gap-1">
               <ToastTitle>{title}</ToastTitle>

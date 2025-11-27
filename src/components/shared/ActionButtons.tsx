@@ -1,9 +1,9 @@
-import React, { useState } from 'react';
-import { Heart, Share2, Check } from 'lucide-react';
+import { useState } from 'react';
+import { Heart, Share2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useFavorites, FavoriteItem } from '../../context/FavoritesContext';
-import { useSocial } from '../../context/SocialContext';
-import { cn } from '../../lib/utils';
+import { useFavorites, FavoriteItem } from '@contexts/FavoritesContext';
+import { useSocial } from '@contexts/SocialContext';
+import { cn } from '@lib/utils';
 
 interface ActionButtonsProps {
   item: FavoriteItem;

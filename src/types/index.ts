@@ -18,7 +18,7 @@ export interface User {
   following: number;
   isVerified?: boolean;
   isFollowing?: boolean;
-  friendshipStatus?: 'none' | 'pending' | 'friends'; 
+  friendshipStatus?: 'none' | 'pending' | 'friends';
   accountType?: 'user' | 'partner';
   bio?: string;
   location?: string;
@@ -64,11 +64,21 @@ export interface Testimonial {
 export interface ItemReview {
   id: string;
   author: User;
+  itemId: string; // ID do item avaliado
+  itemType: 'restaurant' | 'event' | 'place' | 'service' | 'product';
   rating: number; // 1 a 5 estrelas
   title: string;
   comment: string;
   photos?: string[]; // URLs das fotos
   timestamp: string;
+  helpful: number; // Quantos marcaram como útil
+  verified: boolean; // Compra/uso verificado
+}
+
+export interface ReviewStats {
+  average: number;
+  count: number;
+  distribution: Record<number, number>; // { 1: 5, 2: 10, 3: 20, 4: 30, 5: 100 }
 }
 
 export interface Coordinates {
@@ -87,6 +97,7 @@ export interface Restaurant {
   hasFreeDelivery: boolean;
   coordinates?: Coordinates;
   reviews?: ItemReview[]; // Adicionado
+  ownerId?: string; // NEW
 }
 
 export interface TicketOption {
@@ -109,6 +120,7 @@ export interface Event {
   tickets: TicketOption[];
   coordinates?: Coordinates;
   reviews?: ItemReview[]; // Adicionado
+  ownerId?: string; // NEW
 }
 
 export interface RoomOption {
@@ -127,11 +139,12 @@ export interface Place {
   location: string;
   rating: number;
   image: string;
-  price: string; 
+  price: string;
   description?: string;
   rooms: RoomOption[];
   coordinates?: Coordinates;
   reviews?: ItemReview[]; // Adicionado
+  ownerId?: string; // NEW
 }
 
 export interface Service {
@@ -144,6 +157,7 @@ export interface Service {
   isOpen: boolean;
   coordinates?: Coordinates;
   reviews?: ItemReview[]; // Adicionado
+  ownerId?: string; // NEW
 }
 
 export interface Product {
@@ -156,7 +170,8 @@ export interface Product {
   colors?: string[];
   sizes?: string[];
   description?: string;
-  reviews?: ItemReview[]; // Adicionado
+  reviews?: ItemReview[];
+  ownerId?: string; // NEW // Adicionado
 }
 
 export interface Chat {

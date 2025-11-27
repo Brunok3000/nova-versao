@@ -1,11 +1,12 @@
-import React from 'react';
+
+
 import { Link, useLocation, Outlet } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Star, User, ShoppingBag, Settings, ShoppingCart, Heart, Bell } from 'lucide-react';
-import { cn } from '../../lib/utils';
-import { useCart } from '../../context/CartContext';
-import { useApp } from '../../context/AppContext';
-import { useNotifications } from '../../context/NotificationContext';
+import { cn } from '@lib/utils';
+import { useCart } from '@contexts/CartContext';
+import { useApp } from '@contexts/AppContext';
+import { useNotifications } from '@contexts/NotificationContext';
 import { useIsMobile } from '@/hooks/useIsMobile'; // Import useIsMobile
 import ClientMobileHeader from './ClientMobileHeader'; // Import ClientMobileHeader
 import ClientBottomNavigationBar from './ClientBottomNavigationBar'; // Import ClientBottomNavigationBar
@@ -16,7 +17,7 @@ const CLIENT_NAV_ITEMS = [
   { path: '/favorites', icon: Heart, label: 'Favoritos' },
   { path: '/portal', icon: Star, label: 'Destaques', isMain: true },
   { path: '/activity', icon: ShoppingBag, label: 'Atividades' },
-  { path: '/settings', icon: Settings, label: 'Config' },
+  { path: '/settings', icon: Settings, label: 'Configurações' },
 ];
 
 export default function AppShell() {
@@ -44,9 +45,11 @@ export default function AppShell() {
           {/* Desktop Sidebar */}
           <aside className="hidden md:flex flex-col fixed left-0 top-0 bottom-0 w-20 lg:w-64 border-r border-border bg-background/95 backdrop-blur z-50">
             <div className="p-6 flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-secondary flex-shrink-0 shadow-lg shadow-primary/20" />
-              <span className="font-bold text-xl hidden lg:block tracking-tight">
-                Rede<span className="text-primary">.</span>
+              <div className="w-10 h-10 rounded-xl overflow-hidden flex-shrink-0">
+                <img src="/assets/logo.png" alt="MEU AGITO" className="w-full h-full object-cover" />
+              </div>
+              <span className="font-bold text-xl hidden lg:block tracking-tight bg-gradient-to-r from-orange-500 to-red-500 bg-clip-text text-transparent">
+                MEU AGITO
               </span>
             </div>
 
@@ -54,13 +57,13 @@ export default function AppShell() {
               {NAV_ITEMS.map((item) => {
                 const isActive = location.pathname === item.path;
                 return (
-                  <Link 
-                    key={item.path} 
+                  <Link
+                    key={item.path}
                     to={item.path}
                     className={cn(
                       "flex items-center gap-4 px-4 py-3 rounded-xl transition-all duration-200 group",
-                      isActive 
-                        ? "bg-primary/10 text-primary" 
+                      isActive
+                        ? "bg-primary/10 text-primary"
                         : "text-zinc-400 hover:bg-zinc-900 hover:text-zinc-100"
                     )}
                   >
@@ -69,7 +72,7 @@ export default function AppShell() {
                       {item.label}
                     </span>
                     {isActive && (
-                      <motion.div 
+                      <motion.div
                         layoutId="active-pill"
                         className="ml-auto w-1.5 h-1.5 rounded-full bg-primary hidden lg:block"
                       />
@@ -82,12 +85,12 @@ export default function AppShell() {
             {/* Desktop Actions */}
             <div className="px-4 mb-4 space-y-2">
               {/* Notifications Link */}
-              <Link 
+              <Link
                 to="/notifications"
                 className={cn(
                   "flex items-center gap-4 px-4 py-3 rounded-xl transition-all duration-200 group border border-transparent",
-                  location.pathname === '/notifications' 
-                    ? "bg-primary/10 text-primary" 
+                  location.pathname === '/notifications'
+                    ? "bg-primary/10 text-primary"
                     : "text-zinc-400 hover:bg-zinc-900 hover:text-white"
                 )}
               >
@@ -101,7 +104,7 @@ export default function AppShell() {
               </Link>
 
               {/* Cart Link */}
-              <Link 
+              <Link
                 to="/cart"
                 className={cn(
                   "flex items-center gap-4 px-4 py-3 rounded-xl transition-all duration-200 group border border-zinc-800 hover:border-primary/50",

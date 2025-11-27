@@ -1,18 +1,18 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Heart, Share2, CheckCircle, ArrowRight, X } from 'lucide-react';
-import { useFavorites } from '../../context/FavoritesContext';
-import { useSocial } from '../../context/SocialContext';
+import { Heart, Share2, CheckCircle, ArrowRight } from 'lucide-react';
+import { useFavorites } from '@contexts/FavoritesContext';
+import { useSocial } from '@contexts/SocialContext';
 
 interface PostActivityModalProps {
   isOpen: boolean;
   onClose: () => void;
   onComplete: () => void; // Navegar para atividades
-  items: any[]; // Itens comprados
+  items: { id: string; name: string; image: string; storeName: string }[]; // Itens comprados
 }
 
-export default function PostActivityModal({ isOpen, onClose, onComplete, items }: PostActivityModalProps) {
-  const { toggleFavorite, isFavorite } = useFavorites();
+export default function PostActivityModal({ isOpen, onComplete, items }: PostActivityModalProps) {
+  const { toggleFavorite } = useFavorites();
   const { addPost } = useSocial();
 
   if (!isOpen) return null;
@@ -51,7 +51,7 @@ export default function PostActivityModal({ isOpen, onClose, onComplete, items }
             <div className="w-16 h-16 bg-emerald-500/10 rounded-full flex items-center justify-center mx-auto mb-4 text-emerald-500 border border-emerald-500/20">
               <CheckCircle size={32} />
             </div>
-            
+
             <h2 className="text-2xl font-bold text-white mb-2">Tudo Certo!</h2>
             <p className="text-zinc-400 text-sm mb-6">
               Seu pedido foi confirmado. Que tal compartilhar essa novidade com seus amigos ou salvar para depois?
@@ -68,14 +68,14 @@ export default function PostActivityModal({ isOpen, onClose, onComplete, items }
             )}
 
             <div className="grid grid-cols-2 gap-3 mb-4">
-              <button 
+              <button
                 onClick={handleFavorite}
                 className="flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-zinc-800 hover:bg-zinc-700 transition-colors border border-zinc-700"
               >
                 <Heart className="text-red-500" />
                 <span className="text-xs font-bold">Favoritar</span>
               </button>
-              <button 
+              <button
                 onClick={handleShare}
                 className="flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-zinc-800 hover:bg-zinc-700 transition-colors border border-zinc-700"
               >
@@ -84,7 +84,7 @@ export default function PostActivityModal({ isOpen, onClose, onComplete, items }
               </button>
             </div>
 
-            <button 
+            <button
               onClick={onComplete}
               className="w-full py-3 rounded-xl bg-white text-black font-bold hover:bg-zinc-200 transition-colors flex items-center justify-center gap-2"
             >
