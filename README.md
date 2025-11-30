@@ -1,11 +1,15 @@
-# 🌐 MEU AGITO v2.1.0
+# 🌐 MEU AGITO - Monorepo
 
-**Seu Agito, Suas Escolhas - Rede Social + Marketplace Multi-Vertical**
+**Rede Social + Marketplace Multi-Vertical**
 
 [![Status](https://img.shields.io/badge/Status-Em%20Desenvolvimento-yellow)](https://github.com)
 [![React](https://img.shields.io/badge/React-18.2.0-blue)](https://reactjs.org/)
-[![Vite](https://img.shields.io/badge/Vite-5.1.4-purple)](https://vitejs.dev/)
+[![Flutter](https://img.shields.io/badge/Flutter-3.0+-blue)](https://flutter.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.2.2-blue)](https://www.typescriptlang.org/)
+
+**Domínios:**
+- 🌐 **meuagito.com** - App de usuários (Flutter Web + Mobile)
+- 💼 **portaldoparceiromeuagito.com** - Portal administrativo (React)
 
 ---
 
@@ -13,9 +17,79 @@
 
 **MEU AGITO** é uma super-app que combina rede social com marketplace multi-vertical, conectando usuários e parceiros (restaurantes, eventos, hotéis, lojas, serviços) em uma única plataforma.
 
-**Slogan:** *"Descubra eventos, viagens, delivery e muito mais. Conecte-se, curta e aproveite seu agito!"*
+Este repositório contém:
+- 🌐 **App Web** - Portal React para parceiros
+- 📱 **App Flutter** - Aplicativo mobile para usuários
+- 🔌 **Backend Supabase** - Compartilhado entre ambos
 
-### ✨ Features Principais
+---
+
+## 🚀 Quick Start
+
+### App Web (Portal para Parceiros)
+
+```bash
+cd apps/app-web
+npm install
+npm run dev
+# Abre em http://localhost:5173
+```
+
+### App Flutter (Mobile para Usuários)
+
+```bash
+cd apps/app-flutter
+flutter pub get
+flutter run
+```
+
+### Backend Supabase
+
+```bash
+# Na raiz do projeto
+.\setup-supabase.ps1
+```
+
+---
+
+## 📁 Estrutura do Repositório
+
+```
+app01/
+├── apps/
+│   ├── app-web/              # 🌐 Portal Web (React + Vite + Supabase)
+│   │   ├── src/              # Código React
+│   │   ├── public/           # Assets estáticos
+│   │   ├── package.json      # Dependências
+│   │   └── README.md         # Documentação específica
+│   │
+│   └── app-flutter/          # 📱 App Mobile (Flutter + Supabase)
+│       ├── lib/              # Código Flutter
+│       ├── assets/           # Imagens, ícones, fontes
+│       ├── pubspec.yaml      # Dependências
+│       └── README.md         # Documentação específica
+│
+├── supabase/                 # 🔌 Backend compartilhado
+│   ├── migrations/           # Schema SQL
+│   └── functions/            # Edge Functions
+│
+├── shared/                   # 🔗 Código compartilhado
+│   ├── types/                # Tipos TypeScript
+│   └── utils/                # Utilitários
+│
+├── docs/                     # 📚 Documentação técnica
+│   ├── APP_DOCUMENTATION.md  # Documentação completa
+│   ├── GAP_ANALYSIS.md       # Roadmap
+│   └── ARCHITECTURE/         # Arquitetura
+│
+├── README.md                 # Este arquivo
+├── STRUCTURE.md              # Detalhes da estrutura
+└── README.SUPABASE.md        # Setup Supabase
+```
+
+---
+
+## ✨ Features Principais
 
 - 🍔 **Delivery** - Restaurantes e delivery de comida
 - 🎉 **Eventos** - Descubra e participe dos melhores agitos
@@ -23,154 +97,88 @@
 - 🛍️ **Shopping** - Marketplace de produtos
 - 🔧 **Serviços** - Salões, academias, e muito mais
 - 👥 **Social** - Feed, posts, reviews, conexões
-- 💼 **B2B** - Marketplace entre parceiros (em desenvolvimento)
+- 💼 **B2B** - Marketplace entre parceiros
 
 ---
 
-## 🚀 Quick Start
+## 🏗️ Tech Stack
 
-### Pré-requisitos
+### App Web
+- React 18 + TypeScript
+- Vite 5 (build)
+- Tailwind CSS (styling)
+- Supabase (backend)
+- React Router DOM (routing)
 
-- Node.js 18+ 
-- npm ou pnpm
+### App Flutter
+- Flutter 3.0+
+- Supabase Flutter
+- Firebase Cloud Messaging
+- Provider (state management)
+- Go Router (navigation)
 
-### Instalação
-
-```bash
-# Clonar repositório
-git clone <repo-url>
-
-# Instalar dependências
-npm install
-
-# Rodar em desenvolvimento
-npm run dev
-
-# Build para produção
-npm run build
-```
-
-O app estará rodando em: **http://localhost:5173**
+### Backend
+- Supabase (PostgreSQL + Auth + Storage)
+- Edge Functions (Deno)
+- Row Level Security (RLS)
 
 ---
 
-## 📂 Estrutura do Projeto
+## 🌐 Deploy
 
-```
-meu-agito/
-├── src/
-│   ├── features/          # Feature-Sliced Architecture
-│   │   ├── user/          # Features do usuário final
-│   │   ├── partner/       # Features do parceiro
-│   │   └── shared/        # Compartilhado
-│   ├── components/        # Componentes reutilizáveis
-│   ├── contexts/          # Context API (estado global)
-│   ├── hooks/             # Custom hooks
-│   ├── lib/               # Bibliotecas e utils
-│   └── types/             # TypeScript types
-├── docs/                  # 📚 Documentação completa
-└── clones/                # Projetos de referência
-```
+### App Web
+- **Netlify**: Build: `npm run build`, Publish: `dist`
+- **Vercel**: Framework: `Vite`, Root: `apps/app-web`
+- **Firebase**: `npm run build && firebase deploy`
+
+### App Flutter
+- **Android**: `flutter build apk --release`
+- **iOS**: `flutter build ipa --release`
 
 ---
 
 ## 📚 Documentação
 
-- 📖 [**Documentação Completa**](docs/APP_DOCUMENTATION.md) - Arquitetura, APIs, componentes
-- 🎯 [**Roadmap (GAP Analysis)**](docs/GAP_ANALYSIS.md) - Plano de implementação
-- 📁 [**Estrutura Detalhada**](docs/Estrutura_do_projeto.md) - Todos os arquivos e pastas
+- 📖 [Documentação Completa](docs/APP_DOCUMENTATION.md)
+- 🎯 [Roadmap](docs/GAP_ANALYSIS.md)
+- 🏗️ [Estrutura Detalhada](STRUCTURE.md)
+- 🔌 [Setup Supabase](README.SUPABASE.md)
+- 🌐 [App Web](apps/app-web/README.md)
+- 📱 [App Flutter](apps/app-flutter/README.md)
 
 ---
 
-## 🏗️ Arquitetura
+## 🔐 Variáveis de Ambiente
 
-### Tech Stack
-
-- **Frontend:** React 18 + TypeScript
-- **Build:** Vite 5
-- **Roteamento:** React Router DOM 6
-- **Estilo:** Tailwind CSS
-- **Animações:** Framer Motion
-- **Ícones:** Lucide React
-- **Maps:** React Leaflet
-- **Gráficos:** Recharts
-- **Backend:** Supabase (planejado)
-
-### Padrões de Arquitetura
-
-- ✅ **Feature-Sliced Design** - Código organizado por domínio
-- ✅ **Separation of Concerns** - User vs Partner isolados
-- ✅ **Context API** - Gerenciamento de estado global
-- ✅ **Custom Hooks** - Lógica reutilizável
-- ✅ **TypeScript** - Type safety completo
-
----
-
-## 🎯 Roadmap
-
-### ✅ Concluído (v2.1.0)
-- Refatoração Feature-Sliced
-- Galeria de imagens
-- Sistema de avaliações
-- Filtros avançados
-- Modal de reserva
-- Branding atualizado (MEU AGITO)
-
-### ⏳ Em Desenvolvimento
-- **#5 - B2B Marketplace** (próximo)
-- Sidebar social
-- Carrosséis dinâmicos
-- Universal Search (bonus)
-- Stories no feed (bonus)
-
-### 📅 Futuro
-- Flutter (apps nativos iOS/Android)
-- Backend Supabase completo
-- Portal do Parceiro (web)
-
-Ver [**roadmap completo**](docs/GAP_ANALYSIS.md) para detalhes.
-
----
-
-## 🔐 Autenticação
-
-Atualmente usando dados **MOCK**. Sistema de roles:
-- **user** - Usuário final (acesso a features/user)
-- **partner** - Parceiro (acesso a features/partner)
-
-Rotas `/partner/*` são protegidas por `useRoleGuard`.
-
----
-
-## 🤝 Contribuindo
-
-Este é um projeto privado em desenvolvimento. Documentação completa disponível em `/docs`.
-
----
-
-## 📝 Scripts Disponíveis
-
-```bash
-npm run dev      # Desenvolvimento (Vite dev server)
-npm run build    # Build de produção
-npm run preview  # Preview do build
+### App Web (.env.local)
+```env
+VITE_SUPABASE_URL=https://seu-project.supabase.co
+VITE_SUPABASE_ANON_KEY=sua_chave_publica
 ```
+
+### App Flutter (.env)
+```env
+SUPABASE_URL=https://seu-project.supabase.co
+SUPABASE_ANON_KEY=sua_chave_publica
+```
+
+⚠️ **IMPORTANTE**: Nunca commite arquivos `.env.local` ou `.env` com credenciais reais!
 
 ---
 
 ## 📊 Status do Projeto
 
-**Progresso Atual:** 36% (4/11 features implementadas)  
-**Última Atualização:** 26/11/2025  
-**Versão:** 2.1.0
+**Versão:** 2.1.0  
+**Última Atualização:** 30/11/2025  
+**Status:** Em Desenvolvimento Ativo
 
 ---
 
-## 📧 Contato
+## 🤝 Contribuindo
 
-Para mais informações, consulte a [documentação completa](docs/APP_DOCUMENTATION.md).
+Este é um projeto privado em desenvolvimento. Para contribuir, consulte a documentação em `/docs`.
 
 ---
 
 **MEU AGITO - Seu Agito, Suas Escolhas** ❤️  
-*Desenvolvido com React + Vite + TypeScript*
+*Desenvolvido com React + Flutter + Supabase*
